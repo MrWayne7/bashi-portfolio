@@ -4,3 +4,4 @@ Disallow: /admin
 Disallow: /api/
 
 Sitemap: https://studiobashi.com/sitemap.xml
+Sitemap: https://studiobashi.com/sitemap-videos.xml

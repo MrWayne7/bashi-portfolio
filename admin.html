@@ -168,6 +168,11 @@ a.btn2{display:inline-block;text-decoration:none;font-family:"Share Tech Mono",m
       <div id="clickList"></div>
     </div>
     <div class="card">
+      <b class="mono g">RESEÑAS DE GOOGLE</b>
+      <p class="sub">Pega el link para dejar reseña de tu Perfil de Empresa de Google. Cuando un cliente aprueba una entrega en su portal, le aparece el botón para dejarte la reseña.</p>
+      <div class="row" style="align-items:flex-end"><div><label>Link de reseñas (https://g.page/r/...)</label><input id="aj_res" placeholder="https://g.page/r/..."></div><div style="flex:none"><button class="btn" onclick="saveAj()">Guardar</button></div></div>
+    </div>
+    <div class="card">
       <b class="mono g">REFERIDOS</b>
       <p class="sub">Dale a cada cliente o amigo su link. Cuando alguien entra por ahí, lo ves aquí: visitas, mensajes por WhatsApp y contactos que llegaron por esa persona.</p>
       <div class="row"><div><label>Nombre de quien recomienda</label><input id="f_nombre" placeholder="Santa Mykah"></div><div><label>Su WhatsApp</label><input id="f_contacto"></div></div>
@@ -296,7 +301,7 @@ const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 async function loadStats(){
   try{ const r=await fetch("/api/stats",{headers:{"x-admin-pass":PASS},cache:"no-store"}); STATS=await r.json(); if(STATS.error){toast(STATS.error);return;} }
   catch(e){ toast("No se pudieron cargar las estadísticas"); return; }
-  renderLeads(); loadF();
+  renderLeads(); loadF(); loadAj();
   const meses=[...new Set((STATS.clicks||[]).map(c=>c.mes))].sort().reverse();
   const now=new Date().toISOString().slice(0,7); if(!meses.includes(now)) meses.unshift(now);
   $("mesSel").innerHTML=meses.map(m=>'<option>'+m+'</option>').join("");
@@ -522,5 +527,10 @@ async function saveF(){ const g={nombre:$("f_nombre").value,contacto:$("f_contac
   if(!g.nombre.trim()){toast("Falta el nombre");return;} const o=await api("/api/ref",{guardar:g}); if(!o.ok){toast(o.error||"Error");return;}
   ["f_nombre","f_contacto","f_premio","f_beneficio"].forEach(k=>$(k).value=""); copiar(ORIG+"/r/"+o.ref.c); loadF(); }
 async function delF(c){ if(!confirm("¿Borrar este link de referido?")) return; await api("/api/ref",{borrar:c}); loadF(); }
+
+/* ===== v35: reseñas ===== */
+async function loadAj(){ try{ const o=await (await fetch("/api/ajustes",{cache:"no-store"})).json(); $("aj_res").value=o.resena||""; }catch(e){} }
+async function saveAj(){ const v=$("aj_res").value.trim(); if(v&&!/^https:\/\//.test(v)){toast("El link debe empezar por https://");return;}
+  const o=await api("/api/ajustes",{resena:v}); toast(o.ok?"Guardado ✓":(o.error||"Error")); }
 </script>
 </body></html>
