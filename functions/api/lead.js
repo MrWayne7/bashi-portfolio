@@ -1,3 +1,4 @@
+import { limite, robot } from "./_util.js";
 /* /api/lead — guarda los contactos del formulario (con autorización de datos). Se ven en el panel.
    Se borran solos a los 12 meses, como dice la política de privacidad. */
 const cut = (v, n) => String(v || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
@@ -6,7 +7,8 @@ export async function onRequestPost({ request, env }) {
   if (!KV) return new Response(null, { status: 204 });
   let b = {};
   try { b = await request.json(); } catch (e) { return new Response(null, { status: 204 }); }
-  if (b.web) return new Response(null, { status: 204 });          // campo trampa: lo llenan los robots
+  if (b.web) return new Response(null, { status: 204 });
+  if (robot(b) || !(await limite(KV, request, "lead", 8))) return new Response(null, { status: 204 });          // campo trampa: lo llenan los robots
   const nombre = cut(b.nombre, 80);
   if (!nombre) return new Response(null, { status: 204 });
   const lead = {

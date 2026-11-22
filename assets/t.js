@@ -41,8 +41,8 @@
   }
   function esc0(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function conRef(url, body){
-    if (!REF || typeof body !== 'string' || !/\/api\/(lead|agenda)(\?|$)/.test(url)) return body;
-    try{ var o = JSON.parse(body); if (!o.ref) o.ref = REF.c; return JSON.stringify(o); }catch(e){ return body; }
+    if (typeof body !== 'string' || !/\/api\/(lead|agenda)(\?|$)/.test(url)) return body;
+    try{ var o = JSON.parse(body); if (REF && !o.ref) o.ref = REF.c; if (o._t == null) o._t = Math.round(performance.now()); return JSON.stringify(o); }catch(e){ return body; }
   }
   if (window.fetch){
     var f0 = window.fetch;
@@ -51,7 +51,7 @@
   if (navigator.sendBeacon){
     var b0 = navigator.sendBeacon.bind(navigator);
     navigator.sendBeacon = function(u, data){
-      if (REF && /\/api\/lead/.test(u) && data && data.text){
+      if (/\/api\/lead/.test(u) && data && data.text){
         data.text().then(function(t){ f0 ? f0(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: conRef(u, t), keepalive: true }).catch(function(){}) : b0(u, data); });
         return true;
       }

@@ -1,7 +1,7 @@
 /* /api/agenda — fechas.
    Público: GET → {ocupadas, anticipo, texto} · POST {solicitud:{fecha,nombre,contacto,servicio,detalle}}
    Panel (x-admin-pass): GET ?panel=1 → además {bloqueadas, solicitudes} · POST {config:{ocupadas,bloqueadas,anticipo,texto}} · POST {borrar:"res:..."} */
-import { json, cut, url, isAdmin, listAll, body, aviso } from "./_util.js";
+import { json, cut, url, isAdmin, listAll, body, aviso, limite, robot } from "./_util.js";
 const fechas = v => [...new Set((Array.isArray(v) ? v : []).map(x => cut(x, 10)).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)))].sort().slice(-400);
 export async function onRequest({ request, env }) {
   const KV = env.BASHI_KV; if (!KV) return json({ error: "KV no configurado" }, 500);
@@ -25,7 +25,8 @@ export async function onRequest({ request, env }) {
     await KV.put("agenda", JSON.stringify(c)); return json({ ok: true, cfg: c });
   }
   if (admin && typeof b.borrar === "string" && b.borrar.startsWith("res:")) { await KV.delete(b.borrar); return json({ ok: true }); }
-  if (b.web) return json({ ok: true });
+  if (b.web || robot(b)) return json({ ok: true });
+  if (!(await limite(KV, request, "agenda", 5))) return json({ error: "Demasiadas solicitudes. Escríbeme por WhatsApp." }, 429);
   const s = b.solicitud || {};
   const f = cut(s.fecha, 10), nombre = cut(s.nombre, 80), contacto = cut(s.contacto, 80);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || !nombre || !contacto) return json({ error: "Falta la fecha, tu nombre o cómo contactarte" }, 400);

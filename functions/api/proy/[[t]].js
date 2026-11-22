@@ -1,7 +1,7 @@
 /* /api/proy — portal de clientes.
    Panel (x-admin-pass): GET /api/proy → lista · POST {guardar:{...}} · POST {borrar:token}
    Público (con el link privado): GET /api/proy/<token> · POST /api/proy/<token> {comentario:{e,s,txt,quien}} o {aprobar:{e,quien}} */
-import { json, cut, url, lines, isAdmin, token, listAll, body, aviso } from "../_util.js";
+import { json, cut, url, lines, isAdmin, token, listAll, body, aviso, limite } from "../_util.js";
 const yt = v => { v = cut(v, 300); const m = v.match(/(?:youtu\.be\/|shorts\/|embed\/|v=)([A-Za-z0-9_-]{6,})/); return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(v) ? v : ""); };
 const fecha = v => cut(v, 10).replace(/[^\d-]/g, "");
 const limpiar = (p, prev) => {
@@ -50,6 +50,7 @@ export async function onRequest({ request, env, params }) {
   if (request.method !== "POST") return json({ error: "Método no permitido" }, 405);
   const b = await body(request);
   if (b.web) return json({ ok: true });
+  if (!(await limite(KV, request, "proy", 80))) return json({ error: "Demasiados comentarios por ahora" }, 429);
   const quien = cut((b.comentario || b.aprobar || {}).quien, 40) || p.cliente;
   const e = p.entregas.find(x => x.id === cut((b.comentario || b.aprobar || {}).e, 10));
   if (!e) return json({ error: "Entrega no encontrada" }, 400);

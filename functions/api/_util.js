@@ -17,3 +17,13 @@ export async function aviso(KV, request, o) {
   const lead = Object.assign({ t: new Date().toISOString(), pais: request.headers.get("CF-IPCountry") || "" }, o);
   await KV.put("lead:" + lead.t + ":" + Math.random().toString(36).slice(2, 7), JSON.stringify(lead), { expirationTtl: 60 * 60 * 24 * 365 });
 }
+/* v36 · antispam sin claves: límite por IP (por hora) y trampa de tiempo (_t = ms desde que abrió la página). */
+export async function limite(KV, request, tipo, max) {
+  const ip = request.headers.get("CF-Connecting-IP") || "local";
+  const k = "rl:" + tipo + ":" + ip + ":" + new Date().toISOString().slice(0, 13);
+  const n = parseInt((await KV.get(k)) || "0", 10) + 1;
+  if (n > max) return false;
+  await KV.put(k, String(n), { expirationTtl: 3700 });
+  return true;
+}
+export const robot = b => typeof b._t === "number" && b._t >= 0 && b._t < 2500;

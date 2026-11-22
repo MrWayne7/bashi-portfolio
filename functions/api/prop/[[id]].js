@@ -1,7 +1,7 @@
 /* /api/prop — propuestas.
    Panel (x-admin-pass): GET /api/prop → lista · POST /api/prop {guardar:{...}} crea/edita · POST {borrar:id}
    Público: GET /api/prop/<id> → la propuesta (marca "vista") · POST /api/prop/<id> {acepto:"Nombre"} → aceptada */
-import { json, cut, url, lines, isAdmin, token, listAll, body, aviso } from "../_util.js";
+import { json, cut, url, lines, isAdmin, token, listAll, body, aviso, limite } from "../_util.js";
 const limpiar = (p, prev) => ({
   id: prev ? prev.id : token(8),
   creada: prev ? prev.creada : new Date().toISOString(),
@@ -57,6 +57,7 @@ export async function onRequest({ request, env, params }) {
   if (request.method === "POST") {
     const b = await body(request);
     if (b.web) return json({ ok: true });
+    if (!(await limite(KV, request, "prop", 20))) return json({ error: "Demasiados intentos" }, 429);
     const nombre = cut(b.acepto, 80);
     if (!nombre) return json({ error: "Escribe tu nombre para aceptar" }, 400);
     if (p.estado !== "aceptada") {
