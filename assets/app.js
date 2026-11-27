@@ -406,14 +406,14 @@ function infoHtml(){
     '<p>'+L('En lo musical hago beats, grabo y mezclo voces — formo parte de <a href="https://estacion2600.com" target="_blank" rel="noopener" style="color:var(--green)">Estación 2600</a>, un estudio de grabación y hub creativo.','On the music side I make beats, record and mix vocals — I\'m part of <a href="https://estacion2600.com" target="_blank" rel="noopener" style="color:var(--green)">Estación 2600</a>, a recording studio and creative hub.')+'</p>'+
     '<p class="afoot">'+L('Con base en Bogotá — presencial en Bogotá y alrededores, disponible para viajar y remoto en toda Colombia, RD y USA. Filtra el archivo por rubro, tipo o cliente.','Based in Bogotá — on-site in Bogotá and nearby, available to travel and remote across Colombia, the DR and the USA. Filter the archive by industry, type or client.')+'</p>'+
     '<div class="rows">'+
-      '<div class="r"><span class="k">Instagram</span><a href="https://www.instagram.com/sebxsco/" target="_blank" rel="noopener">@sebxsco</a></div>'+
+      '<div class="r"><span class="k">Instagram</span><a href="https://www.instagram.com/studiobashi/" target="_blank" rel="noopener">@studiobashi</a></div>'+
       '<div class="r"><span class="k">WhatsApp</span><a href="https://wa.me/573245026518" target="_blank" rel="noopener">+57 324 502 6518</a></div>'+
       '<div class="r"><span class="k">Email</span><a href="mailto:hola@studiobashi.com">hola@studiobashi.com</a></div>'+
       '<div class="r"><span class="k">'+L('Base','Based in')+'</span><span style="color:var(--dim-2)">Bogotá, Colombia</span></div>'+
     '</div>'+
     '<div class="cta">'+
       '<a class="btn" href="https://wa.me/573245026518?text='+encodeURIComponent(L('Quiero cotizar un proyecto','I want a quote for a project'))+'" target="_blank" rel="noopener">'+L('Cotizar un proyecto','Request a quote')+'</a>'+
-      '<a class="btn ghost" href="https://www.instagram.com/sebxsco/" target="_blank" rel="noopener">'+L('Ver Instagram','View Instagram')+'</a>'+
+      '<a class="btn ghost" href="https://www.instagram.com/studiobashi/" target="_blank" rel="noopener">'+L('Ver Instagram','View Instagram')+'</a>'+
     '</div>'+
     '<h3 class="ititle">'+L('Cómo trabajo','How I work')+'</h3>'+
     '<div class="steps3">'+
