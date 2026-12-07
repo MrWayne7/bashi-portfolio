@@ -15,11 +15,30 @@ echo "=== NUEVA ENTREGA · BASHI STUDIO ==="
 echo ""
 
 ADMIN="$(security find-generic-password -s bashi-panel -a admin -w 2>/dev/null)"
+for intento in 1 2 3; do
+  if [ -z "$ADMIN" ]; then
+    read -rs "ADMIN?Clave de tu panel BASHI (la misma de studiobashi.com/admin; no se ve al escribir): "
+    echo ""
+  fi
+  CODE="$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/api/ent" -H "x-admin-pass: $ADMIN")"
+  if [ "$CODE" = "200" ]; then
+    security add-generic-password -s bashi-panel -a admin -w "$ADMIN" -U >/dev/null 2>&1
+    echo "Clave del panel correcta."
+    break
+  fi
+  security delete-generic-password -s bashi-panel -a admin >/dev/null 2>&1
+  ADMIN=""
+  if [ "$CODE" = "401" ]; then
+    echo "Esa no es la clave del panel (intento $intento de 3)."
+  else
+    echo "El servidor respondió $CODE. Revisa tu internet."
+  fi
+done
 if [ -z "$ADMIN" ]; then
-  read -rs "ADMIN?Clave de tu panel BASHI (solo la primera vez, queda guardada en el Llavero): "
-  echo ""
-  security add-generic-password -s bashi-panel -a admin -w "$ADMIN" -U >/dev/null 2>&1
+  echo "No pude entrar al panel. Revisa tu clave en studiobashi.com/admin y vuelve a intentar."
+  exit 1
 fi
+echo ""
 
 DIR="$1"
 if [ -z "$DIR" ]; then
@@ -46,11 +65,13 @@ echo ""
 
 DEF="${DIR:t}"
 DEF="${DEF% [Ee][Xx][Pp][Oo][Rr][Tt]}"
-read -r "TIT?Nombre de la entrega [$DEF]: "
+TIT="$ENT_TITULO"; CLI="$ENT_CLIENTE"; DIAS="$ENT_DIAS"; CLAVE="$ENT_CLAVE"
+[ -z "$TIT" ] && read -r "TIT?Nombre de la entrega [$DEF]: "
 TIT="${TIT:-$DEF}"
-read -r "CLI?Cliente (opcional, Enter para saltar): "
-read -r "DIAS?Días disponible [15]: "
-read -r "CLAVE?Clave (Enter = automática): "
+(( ${+ENT_CLIENTE} )) || read -r "CLI?Cliente (opcional, Enter para saltar): "
+[ -z "$DIAS" ] && read -r "DIAS?Días disponible [15]: "
+[ -z "$CLAVE" ] && read -r "CLAVE?Clave (Enter = automática): "
+echo "Entrega: $TIT · ${DIAS:-15} días · clave ${CLAVE:-automática}"
 
 BODY="$($PY -c 'import json,sys;a=sys.argv;print(json.dumps({"titulo":a[1],"cliente":a[2],"dias":int(a[3]) if a[3].isdigit() else 15,"pass":a[4]}))' "$TIT" "$CLI" "$DIAS" "$CLAVE")"
 RES="$(curl -sS -X POST "$SITE/api/ent" -H "x-admin-pass: $ADMIN" -H "content-type: application/json" --data-binary "$BODY")"
