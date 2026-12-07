@@ -57,3 +57,11 @@
 
 /lab/*
   X-Robots-Tag: noindex
+
+/entregas
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/entregas/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

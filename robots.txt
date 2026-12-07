@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Disallow: /entregas/
 
 Sitemap: https://studiobashi.com/sitemap.xml
 Sitemap: https://studiobashi.com/sitemap-videos.xml

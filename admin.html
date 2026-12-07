@@ -60,6 +60,10 @@ a.btn2{display:inline-block;text-decoration:none;font-family:"Share Tech Mono",m
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{border:1px solid var(--line);border-radius:12px;padding:4px 10px;font-size:12px;font-family:"Share Tech Mono",monospace}
 .chip button{background:none;color:var(--dim);padding:0 0 0 6px;font-size:12px}.chip.oc{border-color:var(--green-dim);color:var(--green)}
 @media(max-width:640px){.erow{grid-template-columns:1fr}}
+/* v40 entregas */
+.drop{display:block;border:1px dashed #3a3a3a;padding:28px 16px;text-align:center;cursor:pointer;border-radius:4px;color:var(--dim);font-size:13px;text-transform:none;letter-spacing:0;margin-top:6px;transition:.15s}
+.drop:hover,.drop.on{border-color:var(--green);color:var(--green);background:rgba(0,255,102,.04)}
+.eprog{height:3px;background:var(--line);margin-top:12px;overflow:hidden}.eprog i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
 </style></head><body>
 
 <div id="login">
@@ -82,6 +86,7 @@ a.btn2{display:inline-block;text-decoration:none;font-family:"Share Tech Mono",m
     <button id="navR" onclick="tab('r')">Propuestas</button>
     <button id="navJ" onclick="tab('j')">Proyectos</button>
     <button id="navA" onclick="tab('a')">Agenda</button>
+    <button id="navE" onclick="tab('e')">Entregas</button>
   </div>
 
   <!-- ===== VIDEOS ===== -->
@@ -265,6 +270,33 @@ a.btn2{display:inline-block;text-decoration:none;font-family:"Share Tech Mono",m
     </div>
     <div class="card"><b class="mono g">SOLICITUDES</b><div id="aList"></div><p id="aEmpty" class="sub">Todavía no hay solicitudes.</p></div>
   </div>
+  <!-- ===== v40 ENTREGAS ===== -->
+  <div id="panelE" class="hide">
+    <div class="card">
+      <b class="mono g">NUEVA ENTREGA</b>
+      <p class="sub">Sube las fotos y videos de un cliente. Recibe un link privado + clave para mandarle por WhatsApp. La entrega se borra sola al vencer, y también unos días después de que el cliente descargue todo.</p>
+      <div class="row">
+        <div><label>Nombre de la entrega</label><input id="e_tit" placeholder="Dana y Nico"></div>
+        <div><label>Cliente (opcional)</label><input id="e_cli" placeholder="Dana &amp; Nico"></div>
+      </div>
+      <div class="row">
+        <div><label>Días disponible</label><input id="e_dias" type="number" value="15" min="1" max="90"></div>
+        <div><label>Borrar tras descarga (días)</label><input id="e_tras" type="number" value="7" min="0" max="60"></div>
+        <div><label>Clave (vacío = automática)</label><input id="e_pass" placeholder="AUTOMÁTICA"></div>
+      </div>
+      <label>Archivos</label>
+      <label id="e_drop" class="drop"><input id="e_files" type="file" multiple accept="image/*,video/*" style="display:none" onchange="eElegidos(this.files)"><span id="e_dropT">Toca para elegir fotos y videos, o arrástralos aquí</span></label>
+      <div style="margin-top:14px"><button class="btn" id="e_go" onclick="eCrear()">Crear y subir</button></div>
+      <div class="eprog hide" id="e_bar"><i id="e_fill"></i></div>
+      <p id="e_prog" class="sub"></p>
+    </div>
+    <div class="card">
+      <b class="mono g">ENTREGAS ACTIVAS</b>
+      <p class="sub">Videos de más de 95 MB súbelos desde tu Mac con <b>Entregar BASHI.command</b>.</p>
+      <input id="e_add" type="file" multiple accept="image/*,video/*" style="display:none" onchange="eAgregados(this.files)">
+      <div id="eList"></div><p id="eEmpty" class="sub">No hay entregas activas.</p>
+    </div>
+  </div>
 </div>
 
 <div id="rep" class="hide"></div>
@@ -295,7 +327,7 @@ function addP(){ const p={nombre:$("p_nombre").value.trim(),precio:$("p_precio")
   p.id=p.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
   if(!p.nombre||!/^https:\/\//.test(p.link)){toast("Falta el nombre o el enlace de pago (https://)");return;} LISTS.tienda.push(p); ["p_nombre","p_precio","p_desc","p_link","p_img"].forEach(i=>$(i).value=""); renderP(); toast("Agregado: falta guardar"); }
 async function saveList(k){ try{ const r=await fetch("/api/lista/"+k,{method:"POST",headers:{"content-type":"application/json","x-admin-pass":PASS},body:JSON.stringify(LISTS[k])}); const o=await r.json(); toast(o.ok?("Guardado ✓ ("+o.n+")"):(o.error||"Error")); }catch(e){ toast("No se pudo guardar"); } }
-function tab(w){["v","p","c","t","s","r","j","a"].forEach(k=>{const K=k.toUpperCase();$("panel"+K).classList.toggle("hide",k!==w);$("nav"+K).classList.toggle("on",k===w);}); if(w==="c") loadStats(); if(w==="t"||w==="s") loadLists(); if(w==="r") loadR(); if(w==="j") loadJ(); if(w==="a") loadA();}
+function tab(w){["v","p","c","t","s","r","j","a","e"].forEach(k=>{const K=k.toUpperCase();$("panel"+K).classList.toggle("hide",k!==w);$("nav"+K).classList.toggle("on",k===w);}); if(w==="c") loadStats(); if(w==="t"||w==="s") loadLists(); if(w==="r") loadR(); if(w==="j") loadJ(); if(w==="a") loadA(); if(w==="e") loadE();}
 let STATS=null;
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function loadStats(){
@@ -355,6 +387,7 @@ async function enter(){
     PRICING=(Array.isArray(pr.pricing)&&pr.pricing.length)?pr.pricing:basePrice;
     REGIONS=(pr.regions&&typeof pr.regions==="object")?pr.regions:JSON.parse(JSON.stringify(DEF_REGIONS));
     $("login").classList.add("hide"); $("app").classList.remove("hide");
+    if(location.hash==="#entregas") setTimeout(()=>tab("e"),0);
     renderAdded(); renderBase(); renderPrices(); renderRegions();
     api("/api/prop").then(L=>{ if(Array.isArray(L)){ PROPS=L; renderSeg(); } }).catch(()=>{});
   }catch(e){ $("loginerr").textContent="No se pudo cargar. Revisa tu conexión."; }
@@ -532,5 +565,107 @@ async function delF(c){ if(!confirm("¿Borrar este link de referido?")) return; 
 async function loadAj(){ try{ const o=await (await fetch("/api/ajustes",{cache:"no-store"})).json(); $("aj_res").value=o.resena||""; }catch(e){} }
 async function saveAj(){ const v=$("aj_res").value.trim(); if(v&&!/^https:\/\//.test(v)){toast("El link debe empezar por https://");return;}
   const o=await api("/api/ajustes",{resena:v}); toast(o.ok?"Guardado ✓":(o.error||"Error")); }
+
+/* ---- v40 entregas privadas ---- */
+let EFILES=[], ENTS=[], E_ADD="";
+const eMB=b=>b>=1e9?(b/1e9).toFixed(2).replace(".",",")+" GB":Math.max(1,Math.round(b/1e6))+" MB";
+const eVid=f=>/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm)$/i.test(f.name);
+function eElegidos(fl){
+  EFILES=[...fl].filter(f=>/^(image|video)\//.test(f.type)||/\.(jpe?g|png|heic|webp|tiff?|mp4|mov|m4v|webm)$/i.test(f.name));
+  $("e_dropT").textContent=EFILES.length?EFILES.length+" archivos · "+eMB(EFILES.reduce((a,f)=>a+f.size,0))+" · toca para cambiar":"Toca para elegir fotos y videos, o arrástralos aquí";
+}
+(()=>{const d=$("e_drop"); if(!d) return;
+  ["dragenter","dragover"].forEach(v=>d.addEventListener(v,e=>{e.preventDefault();d.classList.add("on");}));
+  ["dragleave","drop"].forEach(v=>d.addEventListener(v,e=>{e.preventDefault();d.classList.remove("on");}));
+  d.addEventListener("drop",e=>eElegidos(e.dataTransfer.files));})();
+async function eThumb(f){
+  try{
+    let src, url;
+    if(eVid(f)){
+      url=URL.createObjectURL(f);
+      src=await new Promise((ok,ko)=>{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=url;
+        v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||3)/3);};v.onseeked=()=>ok(v);v.onerror=ko;setTimeout(()=>ko("tiempo"),15000);});
+    } else src=await createImageBitmap(f,{imageOrientation:"from-image"});
+    const w=src.videoWidth||src.width,h=src.videoHeight||src.height,k=Math.min(1,900/Math.max(w,h));
+    const c=document.createElement("canvas"); c.width=Math.round(w*k); c.height=Math.round(h*k);
+    c.getContext("2d").drawImage(src,0,0,c.width,c.height);
+    if(url) URL.revokeObjectURL(url);
+    return await new Promise(ok=>c.toBlob(ok,"image/jpeg",.8));
+  }catch(e){ return null; }
+}
+async function eSubir(slug,files,prog){
+  const out=[], err=[], grandes=files.filter(f=>f.size>95e6).map(f=>f.name); files=files.filter(f=>f.size<=95e6);
+  const total=files.reduce((a,f)=>a+f.size,0)||1; let i=0, hechos=0, bytes=0;
+  async function uno(f){
+    const n=f.name.replace(/[\/\\]/g,"-"), q=encodeURIComponent(n), t=await eThumb(f);
+    const r=await fetch("/api/ent/"+slug+"/up/o/"+q,{method:"PUT",headers:{"x-admin-pass":PASS,"content-type":f.type||"application/octet-stream"},body:f});
+    if(!r.ok) throw new Error(n);
+    if(t) await fetch("/api/ent/"+slug+"/up/t/"+q,{method:"PUT",headers:{"x-admin-pass":PASS,"content-type":"image/jpeg"},body:t});
+    out.push({n,s:f.size,k:eVid(f)?"vid":"img",t:!!t});
+  }
+  async function obrero(){ while(i<files.length){ const f=files[i++]; try{ await uno(f); }catch(e){ err.push(f.name); } hechos++; bytes+=f.size; prog(hechos,files.length,bytes/total); } }
+  await Promise.all([obrero(),obrero(),obrero()]);
+  if(out.length) await api("/api/ent/"+slug+"/archivos",{files:out});
+  return {ok:out.length,err,grandes};
+}
+function eBarra(p){ $("e_bar").classList.toggle("hide",p==null); $("e_fill").style.width=Math.round((p||0)*100)+"%"; }
+async function eCrear(){
+  const titulo=$("e_tit").value.trim();
+  if(!titulo){toast("Ponle nombre a la entrega");return;}
+  if(!EFILES.length){toast("Elige los archivos");return;}
+  $("e_go").disabled=true; $("e_prog").textContent="Creando entrega…";
+  try{
+    const o=await api("/api/ent",{titulo,cliente:$("e_cli").value.trim(),dias:+$("e_dias").value||15,tras:+$("e_tras").value,pass:$("e_pass").value.trim()});
+    if(!o.ok){ $("e_prog").textContent=o.error||"No se pudo crear."; return; }
+    const slug=o.entrega.slug; eBarra(0);
+    const r=await eSubir(slug,EFILES,(a,b,p)=>{ $("e_prog").textContent="Subiendo "+a+" de "+b+"…"; eBarra(p); });
+    eBarra(null);
+    $("e_prog").innerHTML="✓ Entrega lista: "+r.ok+" archivos subidos."+(r.err.length?"<br>No se subieron: "+esc(r.err.join(", ")):"")+(r.grandes.length?"<br>Muy pesados para el panel (súbelos con la terminal): "+esc(r.grandes.join(", ")):"");
+    EFILES=[]; $("e_files").value=""; eElegidos([]); ["e_tit","e_cli","e_pass"].forEach(k=>$(k).value="");
+    await loadE(); eMensaje(slug);
+  }catch(e){ $("e_prog").textContent="Error: "+e.message; }
+  finally{ $("e_go").disabled=false; }
+}
+async function loadE(){
+  let o; try{ o=await api("/api/ent"); }catch(e){ toast("No se pudo cargar"); return; }
+  if(!o.ok){ toast(o.error||"Error"); return; }
+  ENTS=o.entregas; $("eEmpty").style.display=ENTS.length?"none":"block";
+  $("eList").innerHTML=ENTS.map(e=>{
+    const d=Math.max(0,Math.ceil((Date.parse(e.vence)-Date.now())/864e5));
+    const st=e.descargada?'<span class="st aceptada">descargada</span>':e.vistas?'<span class="st vista">abierta '+e.vistas+'×</span>':'<span class="st">sin abrir</span>';
+    return '<div class="it"><div class="t"><b>'+esc(e.titulo)+st+'</b>'+
+      '<span class="mono">'+esc(location.host)+'/entregas/'+esc(e.slug)+' · clave <b class="g">'+esc(e.pass)+'</b></span>'+
+      '<span>'+e.n+' archivos · '+eMB(e.bytes)+' · se borra en '+d+(d===1?' día':' días')+' · ♡ '+e.favs.length+' favoritas</span>'+
+      (e.favs.length?'<span style="white-space:normal">'+esc(e.favs.join(" · "))+'</span>':'')+
+      '</div><div class="acts">'+
+      '<button class="btn" onclick="eMensaje(\''+e.slug+'\')">Copiar mensaje</button>'+
+      '<a class="btn2" href="/entregas/'+e.slug+'" target="_blank" rel="noopener">Abrir</a>'+
+      '<button class="btn2" onclick="eAgregar(\''+e.slug+'\')">+ Archivos</button>'+
+      '<button class="btn2" onclick="eMas(\''+e.slug+'\')">+7 días</button>'+
+      (e.favs.length?'<button class="btn2" onclick="eFavs(\''+e.slug+'\')">Copiar favoritas</button>':'')+
+      '<button class="btn2" onclick="eBorrar(\''+e.slug+'\')">Borrar</button></div></div>';
+  }).join("");
+}
+function eCopiar(t,ok){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(ok)).catch(()=>prompt("Copia este texto:",t)); }
+function eMensaje(slug){
+  const e=ENTS.find(x=>x.slug===slug); if(!e) return;
+  const f=new Date(e.vence).toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});
+  eCopiar("¡Hola "+(e.cliente||e.titulo)+"! 📸 Ya están listas sus fotos de BASHI Studio.\n\nEntren aquí: "+location.origin+"/entregas/"+e.slug+"\nClave: "+e.pass+"\n\nEstán disponibles hasta el "+f+". Pueden marcar sus favoritas ♡ y descargar todo en calidad original.","Mensaje copiado: pégalo en WhatsApp");
+}
+function eFavs(slug){ const e=ENTS.find(x=>x.slug===slug); if(e) eCopiar(e.favs.join("\n"),"Favoritas copiadas"); }
+async function eMas(slug){ const o=await api("/api/ent/"+slug+"/ajustes",{dias:7}); toast(o.ok?"+7 días ✓":(o.error||"Error")); loadE(); }
+async function eBorrar(slug){
+  if(!confirm("¿Borrar esta entrega y todos sus archivos? No se puede deshacer.")) return;
+  const r=await fetch("/api/ent/"+slug,{method:"DELETE",headers:{"x-admin-pass":PASS}});
+  toast(r.ok?"Entrega borrada":"No se pudo borrar"); loadE();
+}
+function eAgregar(slug){ E_ADD=slug; $("e_add").click(); }
+async function eAgregados(fl){
+  const files=[...fl]; if(!files.length||!E_ADD) return;
+  toast("Subiendo "+files.length+" archivos…");
+  const r=await eSubir(E_ADD,files,(a,b)=>toast("Subiendo "+a+" de "+b+"…"));
+  toast("✓ "+r.ok+" agregados"+(r.err.length?" · fallaron "+r.err.length:"")+(r.grandes.length?" · "+r.grandes.length+" muy pesados":""));
+  $("e_add").value=""; loadE();
+}
 </script>
 </body></html>
