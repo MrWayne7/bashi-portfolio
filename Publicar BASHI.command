@@ -11,7 +11,7 @@ Claude-Session: https://claude.ai/code/session_01D32Prikza1tgpymBhhrrxm" && echo
 git push -q origin main && echo "Subido a GitHub." || echo "Aviso: no se pudo subir a GitHub (la web igual se publica)."
 TMP="$(mktemp -d)/bashi"
 mkdir -p "$TMP"
-rsync -a --exclude ".git" --exclude ".wrangler" --exclude ".DS_Store" --exclude "*.command" --exclude ".gitignore" --exclude ".indexnow-key" ./ "$TMP/"
+rsync -a --exclude ".git" --exclude ".wrangler" --exclude ".DS_Store" --exclude "*.command" --exclude "limpieza-worker" --exclude ".gitignore" --exclude ".indexnow-key" ./ "$TMP/"
 cd "$TMP"
 npx --yes wrangler pages deploy . --project-name=bashi-portfolio --branch=main --commit-dirty=true
 STATUS=$?

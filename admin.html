@@ -280,7 +280,7 @@ a.btn2{display:inline-block;text-decoration:none;font-family:"Share Tech Mono",m
         <div><label>Cliente (opcional)</label><input id="e_cli" placeholder="Dana &amp; Nico"></div>
       </div>
       <div class="row">
-        <div><label>Días disponible</label><input id="e_dias" type="number" value="15" min="1" max="90"></div>
+        <div><label>Días disponible</label><input id="e_dias" type="number" value="3" min="1" max="90"></div>
         <div><label>Borrar tras descarga (días)</label><input id="e_tras" type="number" value="7" min="0" max="60"></div>
         <div><label>Clave (vacío = automática)</label><input id="e_pass" placeholder="AUTOMÁTICA"></div>
       </div>
@@ -615,7 +615,7 @@ async function eCrear(){
   if(!EFILES.length){toast("Elige los archivos");return;}
   $("e_go").disabled=true; $("e_prog").textContent="Creando entrega…";
   try{
-    const o=await api("/api/ent",{titulo,cliente:$("e_cli").value.trim(),dias:+$("e_dias").value||15,tras:+$("e_tras").value,pass:$("e_pass").value.trim()});
+    const o=await api("/api/ent",{titulo,cliente:$("e_cli").value.trim(),dias:+$("e_dias").value||3,tras:+$("e_tras").value,pass:$("e_pass").value.trim()});
     if(!o.ok){ $("e_prog").textContent=o.error||"No se pudo crear."; return; }
     const slug=o.entrega.slug; eBarra(0);
     const r=await eSubir(slug,EFILES,(a,b,p)=>{ $("e_prog").textContent="Subiendo "+a+" de "+b+"…"; eBarra(p); });

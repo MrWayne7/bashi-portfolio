@@ -69,11 +69,11 @@ TIT="$ENT_TITULO"; CLI="$ENT_CLIENTE"; DIAS="$ENT_DIAS"; CLAVE="$ENT_CLAVE"
 [ -z "$TIT" ] && read -r "TIT?Nombre de la entrega [$DEF]: "
 TIT="${TIT:-$DEF}"
 (( ${+ENT_CLIENTE} )) || read -r "CLI?Cliente (opcional, Enter para saltar): "
-[ -z "$DIAS" ] && read -r "DIAS?Días disponible [15]: "
+[ -z "$DIAS" ] && read -r "DIAS?Días disponible [3]: "
 [ -z "$CLAVE" ] && read -r "CLAVE?Clave (Enter = automática): "
-echo "Entrega: $TIT · ${DIAS:-15} días · clave ${CLAVE:-automática}"
+echo "Entrega: $TIT · ${DIAS:-3} días · clave ${CLAVE:-automática}"
 
-BODY="$($PY -c 'import json,sys;a=sys.argv;print(json.dumps({"titulo":a[1],"cliente":a[2],"dias":int(a[3]) if a[3].isdigit() else 15,"pass":a[4]}))' "$TIT" "$CLI" "$DIAS" "$CLAVE")"
+BODY="$($PY -c 'import json,sys;a=sys.argv;print(json.dumps({"titulo":a[1],"cliente":a[2],"dias":int(a[3]) if a[3].isdigit() else 3,"pass":a[4]}))' "$TIT" "$CLI" "$DIAS" "$CLAVE")"
 RES="$(curl -sS -X POST "$SITE/api/ent" -H "x-admin-pass: $ADMIN" -H "content-type: application/json" --data-binary "$BODY")"
 SLUG="$(print -r -- "$RES" | $PY -c 'import json,sys
 try:

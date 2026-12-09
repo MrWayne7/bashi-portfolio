@@ -113,7 +113,7 @@ async function crear(request, env) {
     slug, titulo, cliente: cut(b.cliente, 80),
     pass: cut(b.pass, 40) || token(6).toUpperCase(),
     creada: new Date(ahora).toISOString(),
-    vence: new Date(ahora + dias(b.dias, 15, 90) * DIA).toISOString(),
+    vence: new Date(ahora + dias(b.dias, 3, 90) * DIA).toISOString(),
     tras: b.tras === 0 || b.tras === "0" ? 0 : dias(b.tras, 7, 60),
     files: [], favs: [], vistas: 0
   };
@@ -191,6 +191,8 @@ export async function onRequest(ctx) {
       if (M === "POST" && act === "ajustes") {
         const b = await body(request);
         if (b.dias) e.vence = new Date(Math.max(Date.now(), Date.parse(e.vence)) + dias(b.dias, 7) * DIA).toISOString();
+        /* v46 · fija el vencimiento a N días desde hoy (sirve para acortar, no solo alargar) */
+        if (b.vence_dias) e.vence = new Date(Date.now() + dias(b.vence_dias, 3, 90) * DIA).toISOString();
         if (b.pass) e.pass = cut(b.pass, 40);
         if (b.titulo) e.titulo = cut(b.titulo, 80);
         if (b.cliente != null) e.cliente = cut(b.cliente, 80);

@@ -1,0 +1,15 @@
+name = "bashi-limpieza"
+main = "index.js"
+compatibility_date = "2025-06-01"
+workers_dev = false
+
+[triggers]
+crons = ["17 * * * *"]
+
+[[kv_namespaces]]
+binding = "BASHI_KV"
+id = "db4be8ccee984af1a163131cd10f4a09"
+
+[[r2_buckets]]
+binding = "ENTREGAS"
+bucket_name = "bashi-entregas"
