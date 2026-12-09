@@ -6,3 +6,4 @@ Disallow: /entregas/
 
 Sitemap: https://studiobashi.com/sitemap.xml
 Sitemap: https://studiobashi.com/sitemap-videos.xml
+Sitemap: https://studiobashi.com/sitemap-images.xml
