@@ -11,8 +11,25 @@
   var $  = function(s){ return document.querySelector(s); };
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var sesiones = [], catalogo = null, actual = null, idx = 0, lenis = null;
-  var grande = function(u){ return u ? u.replace("-640.webp", ".webp") : u; };
+  var sesiones = [], catalogo = null, actual = null, idx = 0, lenis = null, base = "/fotos/img/";
+
+  // Nada se repite entre visitas: ni el orden de las sesiones, ni que foto las
+  // representa, ni el hero, ni la del foco. El archivo tiene 111 sesiones con
+  // seis portadas cada una, asi que dos visitas iguales son casi imposibles.
+  var alazar  = function(a){ return a[Math.floor(Math.random() * a.length)]; };
+  var baraja  = function(a){
+    var c = a.slice();
+    for(var i = c.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1)), x = c[i]; c[i] = c[j]; c[j] = x;
+    }
+    return c;
+  };
+  // El indice viene compacto para pesar poco: [nombre, ancho, alto] y la
+  // carpeta es el slug. Las rutas se arman aqui.
+  var rutas = function(slug, por){
+    var raiz = base + slug + "/" + por[0];
+    return { mini: raiz + "-640.webp", src: raiz + ".webp", w: por[1], h: por[2] };
+  };
 
   /* ---------- tarjetas ---------- */
   function tarjeta(s, enRejilla){
@@ -20,11 +37,11 @@
     b.className = "card"; b.type = "button";
     b.setAttribute("aria-label", "Abrir la sesión " + s.titulo + ", " + s.n + " fotos");
     var img = document.createElement("img");
-    var g = grande(s.portada);
-    img.src = g;
-    img.srcset = s.portada + " 640w, " + g + " " + (s.w || 1000) + "w";
+    var f = rutas(s.slug, alazar(s.portadas));
+    img.src = f.src;
+    img.srcset = f.mini + " 640w, " + f.src + " " + (f.w || 1000) + "w";
     img.sizes = enRejilla ? "(max-width:640px) 45vw, 220px" : "(max-width:640px) 62vw, 42vh";
-    img.width = s.w || 1000; img.height = s.h || 1500;
+    img.width = f.w || 1000; img.height = f.h || 1500;
     img.loading = "lazy"; img.decoding = "async"; img.alt = s.titulo;
     var cap = document.createElement("figcaption");
     var t = document.createElement("span"); t.textContent = s.titulo;
@@ -33,6 +50,19 @@
     b.appendChild(img); b.appendChild(cap);
     b.addEventListener("click", function(){ abrir(s.slug); });
     return b;
+  }
+
+  // El hero ya lo eligio el script en linea del <head>, para no esperar a la
+  // red antes de pintar. Aqui solo se cuelga, y se elige otra distinta para
+  // la foto de foco.
+  function pintaHeroYFoco(heroes){
+    var h = window.HERO_ELEGIDO || (heroes.length ? alazar(heroes) : null);
+    var hi = $("#hero-img");
+    if(h && hi){ hi.width = h.w; hi.height = h.h; hi.alt = h.alt || "Fotografía de BASHI"; hi.src = h.src; }
+    var otras = heroes.filter(function(x){ return !h || x.src !== h.src; });
+    var f = otras.length ? alazar(otras) : h;
+    var fi = $("#foco-img");
+    if(f && fi){ fi.width = f.w; fi.height = f.h; fi.alt = f.alt || "Fotografía de BASHI"; fi.src = f.src; }
   }
 
   function pintaRejilla(lista){
@@ -45,11 +75,15 @@
 
   /* ---------- datos ---------- */
   fetch("/fotos/indice.json").then(function(r){ return r.json(); }).then(function(d){
-    sesiones = d.sesiones || [];
+    base = d.base || base;
+    sesiones = baraja((d.sesiones || []).map(function(x){
+      return { slug: x.s, titulo: x.t, n: x.n, portadas: x.p };
+    }));
+    pintaHeroYFoco(d.heroes || []);
     var tira = $("#tira-in"), frag = document.createDocumentFragment();
     sesiones.forEach(function(s){ frag.appendChild(tarjeta(s, false)); });
     tira.appendChild(frag);
-    pintaRejilla(sesiones);
+    pintaRejilla(baraja(sesiones));
     var tot = sesiones.reduce(function(a,s){ return a + s.n; }, 0);
     var fmt = tot.toLocaleString("es-CO");
     $("#barra-n").textContent = fmt;

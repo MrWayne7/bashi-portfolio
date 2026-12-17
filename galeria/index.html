@@ -16,7 +16,6 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/fotos/img/santa-mykah/santa-mykah-fotografo-miami-13.webp" fetchpriority="high">
 
 <style>
 @font-face{font-family:'Space Grotesk';src:url('/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -104,6 +103,21 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* Hero al azar. Las candidatas las inyecta _seo-fotos-build.py entre los dos
+   marcadores: son verticales y de las mejor conservadas del archivo. Esto va
+   en linea y no en galeria.js para no esperar a la red antes de pintar. */
+window.HEROES = /*HEROES_INICIO*/[{"src":"/fotos/img/ambrosia/ambrosia-fotografo-miami-08.webp","w":844,"h":1500,"alt":"Ambrosia Fotografo Miami 08"},{"src":"/fotos/img/ambrosia/ambrosia-fotografo-miami-07.webp","w":844,"h":1500,"alt":"Ambrosia Fotografo Miami 07"},{"src":"/fotos/img/cami/cami-fotografo-miami-02.webp","w":1000,"h":1500,"alt":"Cami Fotografo Miami 02"},{"src":"/fotos/img/dj-envigado/dj-envigado-fotografo-medellin-04.webp","w":1000,"h":1500,"alt":"Dj Envigado Fotografo Medellin 04"},{"src":"/fotos/img/miami-calle/miami-calle-fotografo-miami-08.webp","w":1000,"h":1500,"alt":"Miami Calle Fotografo Miami 08"},{"src":"/fotos/img/nueva-york/nueva-york-fotografo-nueva-york-16.webp","w":1000,"h":1500,"alt":"Nueva York Fotografo Nueva York 16"},{"src":"/fotos/img/zahir/zahir-fotografo-nueva-york-03.webp","w":1000,"h":1500,"alt":"Zahir Fotografo Nueva York 03"},{"src":"/fotos/img/cami/cami-fotografo-miami-03.webp","w":1000,"h":1500,"alt":"Cami Fotografo Miami 03"},{"src":"/fotos/img/reverse/reverse-fotografo-miami-19.webp","w":1000,"h":1500,"alt":"Reverse Fotografo Miami 19"},{"src":"/fotos/img/cami/cami-fotografo-miami-01.webp","w":1000,"h":1500,"alt":"Cami Fotografo Miami 01"},{"src":"/fotos/img/dani-rodriguez/dani-rodriguez-fotografo-miami-03.webp","w":1000,"h":1500,"alt":"Dani Rodriguez Fotografo Miami 03"},{"src":"/fotos/img/legend-flow/legend-flow-fotografo-miami-03.webp","w":1000,"h":1500,"alt":"Legend Flow Fotografo Miami 03"},{"src":"/fotos/img/legend-flow/legend-flow-fotografo-miami-06.webp","w":1000,"h":1500,"alt":"Legend Flow Fotografo Miami 06"},{"src":"/fotos/img/legend-flow/legend-flow-fotografo-miami-08.webp","w":1000,"h":1500,"alt":"Legend Flow Fotografo Miami 08"}]/*HEROES_FIN*/;
+(function(){
+  var H = window.HEROES || [];
+  if(!H.length) return;
+  var h = H[Math.floor(Math.random() * H.length)];
+  window.HERO_ELEGIDO = h;
+  var l = document.createElement("link");
+  l.rel = "preload"; l.as = "image"; l.href = h.src; l.setAttribute("fetchpriority", "high");
+  document.head.appendChild(l);
+})();
+</script>
 </head>
 <body>
 
@@ -111,8 +125,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 <header class="hero" id="hero">
   <div class="hero-wrap" id="hero-wrap">
-    <img class="hero-img" src="/fotos/img/santa-mykah/santa-mykah-fotografo-miami-13.webp"
-         width="1000" height="1500" alt="Santa Mykah, sesión en Miami" fetchpriority="high">
+    <img class="hero-img" id="hero-img" width="1000" height="1500" alt="" fetchpriority="high">
   </div>
   <span class="esq esq-tl">BASHI — archivo</span>
   <span class="esq esq-tr" id="conteo">111 sesiones<br>1.469 fotos</span>
@@ -124,8 +137,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 <section class="foco" id="foco">
   <figure id="foco-fig">
-    <img id="foco-img" src="/fotos/img/santa-mykah/santa-mykah-fotografo-miami-09.webp"
-         width="1000" height="1500" alt="Retrato de artista" loading="lazy" decoding="async">
+    <img id="foco-img" width="1000" height="1500" alt="" loading="lazy" decoding="async">
   </figure>
   <figcaption>Una sesión entera, no la foto que quedó bien</figcaption>
 </section>
@@ -161,7 +173,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script defer src="/galeria/galeria.js?v=2"></script>
+<script defer src="/galeria/galeria.js?v=3"></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zk09zm4urf");</script>
 </body>
 </html>

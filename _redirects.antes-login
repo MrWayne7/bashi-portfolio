@@ -1,0 +1,15 @@
+# Archivos internos que no deben servirse. Comprobado el 2026-12-17:
+# https://studiobashi.com/wrangler.toml respondia 200 con application/toml.
+# Nota: .assetsignore NO sirve en Cloudflare Pages; _redirects si.
+#
+# base-videos.json y base-pricing.json NO se tocan: la pagina los carga para
+# pintar el portafolio y los precios, asi que tienen que seguir publicos.
+/wrangler.toml / 302
+/*.toml / 302
+/*.sh / 302
+/*.sql / 302
+/*.md / 302
+/.dev.vars / 302
+/.assetsignore / 302
+/*.command / 302
+/*.py / 302

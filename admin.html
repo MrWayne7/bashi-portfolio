@@ -379,8 +379,11 @@ function renderClicks(){
 async function enter(){
   PASS=$("pass").value.trim(); if(!PASS){return;}
   try{
-    BASE=await (await fetch("base-videos.json",{cache:"no-store"})).json();
-    const basePrice=await (await fetch("base-pricing.json",{cache:"no-store"})).json();
+    const rb=await fetch("/api/base",{headers:{"x-admin-pass":PASS},cache:"no-store"});
+    if(rb.status===401){ $("loginerr").textContent="Clave incorrecta."; PASS=""; return; }
+    if(!rb.ok){ $("loginerr").textContent="No se pudo cargar. Revisa tu conexion."; PASS=""; return; }
+    const db=await rb.json();
+    BASE=db.videos; const basePrice=db.pricing;
     const ov=await (await fetch("/api/overrides",{cache:"no-store"})).json();
     hidden=ov.hidden||[]; added=ov.added||[];
     const pr=await (await fetch("/api/pricing",{cache:"no-store"})).json();

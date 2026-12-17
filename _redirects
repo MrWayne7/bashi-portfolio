@@ -2,8 +2,10 @@
 # https://studiobashi.com/wrangler.toml respondia 200 con application/toml.
 # Nota: .assetsignore NO sirve en Cloudflare Pages; _redirects si.
 #
-# base-videos.json y base-pricing.json NO se tocan: la pagina los carga para
-# pintar el portafolio y los precios, asi que tienen que seguir publicos.
+# Correccion del 2026-12-17: aqui decia que base-videos.json y base-pricing.json
+# tenian que seguir publicos "porque la pagina los carga". Falso: el unico que los
+# cargaba era admin.html. Ahora viven en functions/api/_datos-base.js, que Pages no
+# sirve como archivo, y salen por /api/base solo con la clave correcta.
 /wrangler.toml / 302
 /*.toml / 302
 /*.sh / 302
@@ -13,3 +15,7 @@
 /.assetsignore / 302
 /*.command / 302
 /*.py / 302
+# Solo estos dos, NUNCA /*.json: la galeria carga /fotos/catalogo.json
+# y /fotos/indice.json, y el comodin tambien los taparia.
+/base-videos.json / 302
+/base-pricing.json / 302
