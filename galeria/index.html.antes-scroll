@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Archivo de fotografía — BASHI</title>
+<meta name="description" content="1.469 fotos en 111 sesiones: artistas, retrato, marcas, noche y playa. Bogotá, Miami y Santo Domingo. Mira el archivo completo y cotiza tu sesión.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://studiobashi.com/galeria/">
+<meta property="og:title" content="Archivo de fotografía — BASHI">
+<meta property="og:description" content="1.469 fotos en 111 sesiones: artistas, retrato, marcas, noche y playa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studiobashi.com/galeria/">
+<meta property="og:image" content="https://studiobashi.com/fotos/img/santa-mykah/santa-mykah-fotografo-miami-13.jpg">
+
+<link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/fotos/img/santa-mykah/santa-mykah-fotografo-miami-13-640.webp" fetchpriority="high">
+
+<style>
+@font-face{font-family:'Space Grotesk';src:url('/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Share Tech Mono';src:url('/fonts/share-tech-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --bg:#050505; --bg-2:#0a0c0a; --ink:#e9e7df; --dim:#8a908a; --line:#191d19;
+  --green:#00ff66; --pad:clamp(16px,4vw,40px);
+  --disp:'Space Grotesk',system-ui,sans-serif;
+  --mono:'Share Tech Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--green);color:#000}
+
+/* ---------- Una sola barra de vidrio. Nada mas de interfaz fija. ---------- */
+.barra{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px var(--pad);padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  background:rgba(5,5,5,.72);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+}
+.barra b{color:var(--green);font-weight:400}
+.cta{
+  border:1px solid var(--green);color:var(--green);
+  padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s;
+}
+.cta:hover,.cta:focus-visible{background:var(--green);color:#000}
+
+/* ---------- Hero: una sola decision grande, 60% de aire ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.35),rgba(5,5,5,.1) 35%,rgba(5,5,5,.96))}
+.hero-txt{position:relative;z-index:2;padding:var(--pad);padding-bottom:calc(var(--pad) + 64px);width:100%}
+.titulo{
+  font-family:var(--disp);font-weight:700;margin:0;line-height:.82;
+  font-size:clamp(68px,19vw,260px);letter-spacing:-.03em;
+}
+.sub{margin:18px 0 0;max-width:46ch;color:var(--dim);font-size:14px;line-height:1.6}
+.esquina{position:absolute;z-index:2;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.esq-tl{top:var(--pad);left:var(--pad)}
+.esq-tr{top:var(--pad);right:var(--pad);text-align:right}
+
+/* ---------- Rollo: la hoja de contactos ---------- */
+.seccion{padding:clamp(56px,10vh,120px) var(--pad)}
+.seccion h2{font-family:var(--disp);font-weight:700;font-size:clamp(28px,5vw,56px);margin:0 0 6px;letter-spacing:-.02em}
+.seccion p.lead{margin:0 0 34px;color:var(--dim);font-size:13px;max-width:52ch;line-height:1.7}
+.buscar{
+  width:100%;max-width:420px;margin:0 0 28px;padding:11px 14px;
+  background:transparent;border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);font-family:var(--mono);font-size:13px;
+}
+.buscar:focus{outline:none;border-color:var(--green)}
+.rollo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sesion{position:relative;display:block;width:100%;padding:0;overflow:hidden;border-radius:8px;background:var(--bg-2)}
+.sesion img{width:100%;height:100%;object-fit:cover;aspect-ratio:2/3;opacity:.82;transition:opacity .35s,transform .5s}
+.sesion:hover img,.sesion:focus-visible img{opacity:1;transform:scale(1.03)}
+.sesion figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:10px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  background:linear-gradient(180deg,transparent,rgba(5,5,5,.88));
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:left;
+}
+.sesion figcaption span:last-child{color:var(--green)}
+.vacio{color:var(--dim);font-size:13px;padding:30px 0}
+
+/* ---------- Visor ---------- */
+.visor{position:fixed;inset:0;z-index:100;background:rgba(4,4,4,.97);display:none}
+.visor[open],.visor.abierto{display:grid;grid-template-rows:auto 1fr auto}
+.visor-top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.visor-mid{position:relative;display:grid;place-items:center;padding:0 var(--pad);min-height:0}
+.visor-mid img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.visor-bot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px var(--pad);padding-bottom:calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.nav{display:flex;gap:8px}
+.nav button{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.1em}
+.nav button:hover{border-color:var(--green);color:var(--green)}
+.cerrar{font-size:13px;letter-spacing:.14em}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-img" src="/fotos/img/santa-mykah/santa-mykah-fotografo-miami-13-640.webp"
+       width="640" height="960" alt="Santa Mykah, sesión de fotos en Miami" fetchpriority="high">
+  <span class="esquina esq-tl">BASHI — archivo</span>
+  <span class="esquina esq-tr" id="conteo">111 sesiones<br>1.469 fotos</span>
+  <div class="hero-txt">
+    <h1 class="titulo">FOTOS</h1>
+    <p class="sub">Todo lo que he fotografiado desde 2018: artistas, retrato, marcas, noche y playa, entre Bogotá, Miami y Santo Domingo. Sin filtrar por lo que quedó bonito en Instagram.</p>
+  </div>
+</header>
+
+<main>
+  <section class="seccion" id="rollo">
+    <h2>El rollo</h2>
+    <p class="lead">Cada cuadro es una sesión completa. Ábrela y la ves entera, en el orden en que se disparó.</p>
+    <input class="buscar" id="buscar" type="search" placeholder="Buscar sesión: artista, lugar, marca" aria-label="Buscar sesión">
+    <div class="rollo" id="rollo-grid" aria-live="polite"></div>
+    <p class="vacio" id="vacio" hidden>No hay ninguna sesión con ese nombre.</p>
+  </section>
+</main>
+
+<div class="barra">
+  <span><b id="barra-n">1.469</b> fotos · <span id="barra-s">111</span> sesiones</span>
+  <a class="cta" href="/contacto/" id="cta-cotizar">Cotizar una sesión</a>
+</div>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+  <div class="visor-top">
+    <span id="v-titulo"></span>
+    <button class="cerrar" id="v-cerrar" aria-label="Cerrar visor">Cerrar</button>
+  </div>
+  <div class="visor-mid"><img id="v-img" alt=""></div>
+  <div class="visor-bot">
+    <span id="v-pos"></span>
+    <div class="nav">
+      <button id="v-prev" aria-label="Foto anterior">Anterior</button>
+      <button id="v-next" aria-label="Foto siguiente">Siguiente</button>
+    </div>
+    <a class="cta" href="/contacto/" id="cta-visor">Quiero algo así</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ev = function(n){ try{ if(window.clarity) clarity("event", n); }catch(e){} };
+  var $  = function(s){ return document.querySelector(s); };
+
+  var grid = $("#rollo-grid"), vacio = $("#vacio"), buscar = $("#buscar");
+  var sesiones = [], catalogo = null, actual = null, idx = 0;
+
+  // El indice pesa 15 KB y trae una portada por sesion. El catalogo entero
+  // (300 KB) solo se pide cuando alguien abre una sesion de verdad: en el
+  // navegador de Instagram, que es por donde entra la mitad de la gente,
+  // esos 285 KB de diferencia se notan.
+  fetch("/fotos/indice.json").then(function(r){ return r.json(); }).then(function(d){
+    sesiones = d.sesiones || [];
+    pinta(sesiones);
+    var tot = sesiones.reduce(function(a,s){ return a + s.n; }, 0);
+    $("#barra-n").textContent = tot.toLocaleString("es-CO");
+    $("#barra-s").textContent = sesiones.length;
+    $("#conteo").innerHTML = sesiones.length + " sesiones<br>" + tot.toLocaleString("es-CO") + " fotos";
+  }).catch(function(){ vacio.hidden = false; vacio.textContent = "No pude cargar el archivo. Recarga la página."; });
+
+  function pinta(lista){
+    grid.innerHTML = "";
+    vacio.hidden = lista.length > 0;
+    var frag = document.createDocumentFragment();
+    lista.forEach(function(s){
+      var b = document.createElement("button");
+      b.className = "sesion"; b.type = "button";
+      b.setAttribute("aria-label", "Abrir la sesión " + s.titulo + ", " + s.n + " fotos");
+      var alto = s.w && s.h ? Math.round(640 * s.h / s.w) : 960;
+      var img = document.createElement("img");
+      img.src = s.portada; img.width = 640; img.height = alto;
+      img.loading = "lazy"; img.decoding = "async"; img.alt = s.titulo;
+      var cap = document.createElement("figcaption");
+      var t = document.createElement("span"); t.textContent = s.titulo;
+      var n = document.createElement("span"); n.textContent = s.n;
+      cap.appendChild(t); cap.appendChild(n);
+      b.appendChild(img); b.appendChild(cap);
+      b.addEventListener("click", function(){ abrir(s.slug); });
+      frag.appendChild(b);
+    });
+    grid.appendChild(frag);
+  }
+
+  buscar.addEventListener("input", function(){
+    var q = buscar.value.trim().toLowerCase();
+    pinta(q ? sesiones.filter(function(s){
+      return s.titulo.toLowerCase().indexOf(q) >= 0 || s.slug.indexOf(q) >= 0;
+    }) : sesiones);
+  });
+
+  function abrir(slug){
+    ev("galeria_sesion");
+    var seguir = function(){
+      actual = (catalogo.sesiones || []).filter(function(s){ return s.slug === slug; })[0];
+      if(!actual) return;
+      idx = 0; muestra(); $("#visor").classList.add("abierto");
+      document.body.style.overflow = "hidden";
+    };
+    if(catalogo) return seguir();
+    fetch("/fotos/catalogo.json").then(function(r){ return r.json(); })
+      .then(function(d){ catalogo = d; seguir(); }).catch(function(){});
+  }
+
+  function muestra(){
+    if(!actual) return;
+    var f = actual.fotos[idx];
+    var img = $("#v-img");
+    if(f.w && f.h){ img.width = f.w; img.height = f.h; }
+    img.src = f.mini || f.src; img.alt = f.alt || actual.titulo;
+    $("#v-titulo").textContent = actual.titulo;
+    $("#v-pos").textContent = (idx + 1) + " / " + actual.fotos.length;
+    // Precarga la siguiente: pasar fotos no deberia esperar a la red.
+    var sig = actual.fotos[idx + 1];
+    if(sig){ var p = new Image(); p.src = sig.mini || sig.src; }
+  }
+  function mover(d){
+    if(!actual) return;
+    idx = (idx + d + actual.fotos.length) % actual.fotos.length;
+    muestra(); ev("galeria_foto");
+  }
+  function cerrar(){ $("#visor").classList.remove("abierto"); document.body.style.overflow = ""; }
+
+  $("#v-next").addEventListener("click", function(){ mover(1); });
+  $("#v-prev").addEventListener("click", function(){ mover(-1); });
+  $("#v-cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", function(e){
+    if(!$("#visor").classList.contains("abierto")) return;
+    if(e.key === "Escape") cerrar();
+    if(e.key === "ArrowRight") mover(1);
+    if(e.key === "ArrowLeft") mover(-1);
+  });
+  // Deslizar en el telefono: la mitad de la gente entra desde Instagram.
+  var x0 = null;
+  $("#visor").addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  $("#visor").addEventListener("touchend", function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 45) mover(dx < 0 ? 1 : -1);
+    x0 = null;
+  }, {passive:true});
+
+  $("#cta-cotizar").addEventListener("click", function(){ ev("galeria_cotizar_barra"); });
+  $("#cta-visor").addEventListener("click", function(){ ev("galeria_cotizar_visor"); });
+
+  // Profundidad de scroll: en el portafolio el promedio no pasa del 52%, asi
+  // que hay que saber si esta pagina lo mueve o no.
+  var m50 = false, m90 = false;
+  addEventListener("scroll", function(){
+    var h = document.documentElement;
+    var p = (h.scrollTop + innerHeight) / h.scrollHeight * 100;
+    if(!m50 && p >= 50){ m50 = true; ev("scroll_50"); }
+    if(!m90 && p >= 90){ m90 = true; ev("scroll_90"); }
+  }, {passive:true});
+  ev("galeria_inicio");
+})();
+</script>
+
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zk09zm4urf");</script>
+</body>
+</html>
