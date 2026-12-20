@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Archivo de fotografía — BASHI</title>
 <meta name="description" content="1.469 fotos en 111 sesiones: artistas, retrato, marcas, noche y playa. Bogotá, Miami y Santo Domingo. Mira el archivo completo y cotiza tu sesión.">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://studiobashi.com/galeria/">
 <meta property="og:title" content="Archivo de fotografía — BASHI">
 <meta property="og:description" content="1.469 fotos en 111 sesiones: artistas, retrato, marcas, noche y playa.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://studiobashi.com/galeria/">
 <meta property="og:image" content="https://studiobashi.com/fotos/img/santa-mykah/santa-mykah-fotografo-miami-13.webp">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Archivo de fotografía de BASHI","url":"https://studiobashi.com/galeria/","description":"1.469 fotos en 111 sesiones de artistas, retrato, marcas, noche y playa en Bogotá, Miami y Santo Domingo.","isPartOf":{"@type":"WebSite","name":"BASHI","url":"https://studiobashi.com/"},"about":[{"@type":"Thing","name":"Fotografía para artistas y músicos"},{"@type":"Thing","name":"Retrato y moda"},{"@type":"Thing","name":"Fotografía de producto y marcas"}]}</script>
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,6 +57,11 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .titulo .ch{display:inline-block;will-change:transform}
 .sub{margin:18px 0 0;max-width:46ch;color:var(--dim);font-size:14px;line-height:1.6}
 .esq{position:absolute;z-index:2;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.cats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
+.cats a{display:block;padding:20px;border:1px solid var(--line);background:var(--bg-2);transition:border-color .2s}
+.cats a:hover,.cats a:focus-visible{border-color:var(--green)}
+.cats strong{display:block;font-family:var(--disp);font-weight:700;font-size:17px;margin-bottom:8px}
+.cats span{display:block;color:var(--dim);font-size:13px;line-height:1.55}
 .esq-tl{top:var(--pad);left:var(--pad)}
 .esq-tr{top:var(--pad);right:var(--pad);text-align:right}
 
@@ -102,6 +109,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .nav button:hover{border-color:var(--green);color:var(--green)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#v-pagina{margin-left:14px;font-size:13px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#v-pagina:hover{opacity:.8}
 </style>
 <script>
 /* Hero al azar. Las candidatas las inyecta _seo-fotos-build.py entre los dos
@@ -155,13 +164,23 @@ window.HEROES = /*HEROES_INICIO*/[{"src":"/fotos/img/ambrosia/ambrosia-fotografo
   <p class="vacio" id="vacio" hidden>No hay ninguna sesión con ese nombre.</p>
 </section>
 
+<section class="seccion" id="categorias">
+  <h2>Por tipo de trabajo</h2>
+  <p class="lead">Cada una explica cómo trabajo ese tipo de sesión, qué entrego y qué cuesta.</p>
+  <div class="cats">
+    <a href="/fotos/artistas/"><strong>Artistas y músicos</strong><span>Portadas, prensa y gira. Bogotá, Miami y Nueva York.</span></a>
+    <a href="/fotos/retrato/"><strong>Retrato y moda</strong><span>Estudio, ciudad y playa.</span></a>
+    <a href="/fotos/marcas/"><strong>Marcas y producto</strong><span>Catálogo, gastronomía y campaña.</span></a>
+  </div>
+</section>
+
 <div class="barra">
   <span><b id="barra-n">1.469</b> fotos · <span id="barra-s">111</span> sesiones</span>
   <a class="cta" href="/contacto/" id="cta-barra">Cotizar una sesión</a>
 </div>
 
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos">
-  <div class="visor-top"><span id="v-titulo"></span><button id="v-cerrar" aria-label="Cerrar visor">Cerrar</button></div>
+  <div class="visor-top"><span id="v-titulo"></span><a id="v-pagina" href="/fotos/" rel="noopener">Ver la sesión completa</a><button id="v-cerrar" aria-label="Cerrar visor">Cerrar</button></div>
   <div class="visor-mid"><img id="v-img" alt=""></div>
   <div class="visor-bot">
     <span id="v-pos"></span>

@@ -91,6 +91,11 @@
     $("#conteo").innerHTML = sesiones.length + " sesiones<br>" + fmt + " fotos";
     $("#tira-n").textContent = sesiones.length + " sesiones · desliza";
     arranca();
+    // Si se entro por /galeria/?s=<slug>, abrir esa sesion de una.
+    try{
+      var pedida = new URLSearchParams(location.search).get("s");
+      if(pedida && sesiones.some(function(x){ return x.slug === pedida; })) abrir(pedida);
+    }catch(e){}
   }).catch(function(){
     $("#vacio").hidden = false;
     $("#vacio").textContent = "No pude cargar el archivo. Recarga la página.";
@@ -186,8 +191,17 @@
   }
 
   /* ---------- visor ---------- */
+  // Enlace profundo. Las 111 paginas /fotos/<slug>/ se redirigen aqui con
+  // ?s=<slug>, asi que abrir una sesion tiene que cambiar la URL y entrar por
+  // una URL tiene que abrir la sesion. Sin esto la redireccion perderia el
+  // destino y todo el mundo caeria en la portada de la galeria.
+  function urlSesion(slug){
+    try{ history.replaceState(null, "", slug ? "/galeria/?s=" + encodeURIComponent(slug) : "/galeria/"); }catch(e){}
+  }
+
   function abrir(slug){
     ev("galeria_sesion");
+    urlSesion(slug);
     var seguir = function(){
       actual = (catalogo.sesiones || []).filter(function(s){ return s.slug === slug; })[0];
       if(!actual) return;
@@ -213,6 +227,8 @@
     full.onload = function(){ img.src = f.src; img.classList.remove("cargando"); };
     full.src = f.src;
     $("#v-titulo").textContent = actual.titulo;
+    var vp = $("#v-pagina");
+    if(vp){ vp.href = "/fotos/" + actual.slug + "/"; }
     $("#v-pos").textContent = (idx + 1) + " / " + actual.fotos.length;
     var sig = actual.fotos[idx + 1];
     if(sig){ var p = new Image(); p.src = sig.src; }
@@ -223,6 +239,7 @@
     muestra(); ev("galeria_foto");
   }
   function cerrar(){
+    urlSesion(null);
     $("#visor").classList.remove("abierto");
     document.body.style.overflow = "";
     if(lenis) lenis.start();
