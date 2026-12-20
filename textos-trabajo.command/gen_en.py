@@ -114,6 +114,25 @@ def main(trad_path):
         h = re.sub(r'<section class="sec sesion-texto"><div class="wrap"[^>]*>.*?</div></section>',
                    '<section class="sec sesion-texto"><div class="wrap" style="max-width:720px">%s</div></section>'%parr,
                    h, count=1, flags=re.S)
+        # alt text en ingles, construido desde el lead ingles de la sesion
+        _cat = {'Artists &amp; music':('photography for artists','session with artists'),
+                'Portrait &amp; fashion':('portrait photography','portrait session'),
+                'Brands &amp; food':('brand photography','product and brand session')}
+        _cl,_cs = _cat.get(cat_en,('photography','photo session'))
+        _base = re.sub(r'\s+',' ',t['lead']).strip().rstrip('.')
+        _tit = (re.findall(r'<h1[^>]*>(.*?)</h1>', h) or [slug])[0]
+        _tit = re.sub('<[^>]+>','',_tit).strip()
+        ALT_EN = ['%s. Photography by BASHI in %s.'%(_base, city_en),
+                  '%s — %s in %s by BASHI.'%(_tit, _cs, city_en),
+                  '%s. %s in %s.'%(_base, _cl.capitalize(), city_en)]
+        ALT_EN = [re.sub(r'\s+',' ',x).replace('..','.').strip() for x in ALT_EN]
+        _i=[0]
+        def _rep(m):
+            a=m.group(1); k=_i[0]; _i[0]+=1
+            if k < 2: return m.group(0)          # los dos primeros son descripciones reales de la foto
+            v=ALT_EN[(k-2)%len(ALT_EN)]
+            return m.group(0).replace('alt="%s"'%a,'alt="%s"'%v.replace('"','&quot;'))
+        h = re.sub(r'<img[^>]+alt="([^"]*)"', _rep, h)
         d = 'en/photos/%s'%slug
         os.makedirs(d, exist_ok=True)
         open(d+'/index.html','w',encoding='utf-8').write(h)
