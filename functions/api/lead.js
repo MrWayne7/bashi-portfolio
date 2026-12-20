@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
   if (!nombre) return new Response(null, { status: 204 });
   const lead = {
     t: new Date().toISOString(), nombre,
-    contacto: cut(b.contacto, 80), servicio: cut(b.servicio, 60), rubro: cut(b.rubro, 60),
+    contacto: cut(b.contacto, 80), correo: cut(b.correo, 90), servicio: cut(b.servicio, 60), rubro: cut(b.rubro, 60),
     detalle: cut(b.detalle, 600), origen: cut(b.origen, 80), pais: request.headers.get("CF-IPCountry") || "",
     ref: cut(b.ref, 40).toLowerCase().replace(/[^a-z0-9-]/g, "")
   };

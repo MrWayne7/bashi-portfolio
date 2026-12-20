@@ -95,6 +95,7 @@
 <p class="q">3 · Tus datos</p>
 <div><label for="c-n">Nombre o marca</label><input id="c-n" autocomplete="name" maxlength="80"></div>
 <div><label for="c-c">WhatsApp</label><input id="c-c" autocomplete="tel" inputmode="tel" maxlength="40"></div>
+<div><label for="c-e">Correo (para enviarte la propuesta por escrito)</label><input id="c-e" type="email" autocomplete="email" maxlength="90" placeholder="tu@correo.com"></div>
 <div><label for="c-f">Fecha aproximada (opcional)</label><input id="c-f" type="date"></div>
 <div><label for="c-d">Cuéntame la idea (ciudad, referencias, lo que tengas)</label><textarea id="c-d" rows="3" maxlength="500"></textarea></div>
 <div class="hp" aria-hidden="true"><label for="c-w">No</label><input id="c-w" tabindex="-1" autocomplete="off"></div>
@@ -120,13 +121,14 @@ document.querySelectorAll('.opt[data-s]').forEach(function(b){b.onclick=function
   $('ops').innerHTML='<p class="q">2 · Detalles</p>'+cur.op.map(function(g,i){return '<p style="margin-top:8px;color:var(--dim-2)">'+esc(g[0])+'</p><div class="ck">'+g[1].map(function(o){return '<label><input type="checkbox" name="g'+i+'" value="'+esc(o)+'">'+esc(o)+'</label>'}).join('')+'</div>'}).join('');
   $('cot').hidden=false;}});
 $('cot').addEventListener('submit',function(e){e.preventDefault();var m=this.querySelector('.msg');
-  var n=$('c-n').value.trim(),c=$('c-c').value.trim();
+  var n=$('c-n').value.trim(),c=$('c-c').value.trim(),em=$('c-e').value.trim();
   if(!n||!c){m.className='msg err';m.textContent='Escribe tu nombre y tu WhatsApp.';return;}
   if(!$('c-ok').checked){m.className='msg err';m.textContent='Marca la autorización para continuar.';return;}
   var det=cur.op.map(function(g,i){var v=[].slice.call(document.querySelectorAll('input[name=g'+i+']:checked')).map(function(x){return x.value});return v.length?g[0]+': '+v.join(', '):''}).filter(Boolean);
   var f=$('c-f').value,idea=$('c-d').value.trim();
   var txt='Hola BASHI, quiero cotizar: '+cur.n+'\n'+det.join('\n')+(f?'\nFecha: '+f:'')+(idea?'\nIdea: '+idea:'')+'\nSoy '+n+'.';
-  fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nombre:n,contacto:c,web:$('c-w').value,servicio:'Cotización: '+cur.n,detalle:det.join(' · ')+(f?' · fecha '+f:'')+(idea?' · '+idea:''),origen:'/cotizar/'})}).catch(function(){});
+  fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nombre:n,contacto:c,correo:em,web:$('c-w').value,servicio:'Cotización: '+cur.n,detalle:det.join(' · ')+(f?' · fecha '+f:'')+(idea?' · '+idea:''),origen:'/cotizar/'})}).catch(function(){});
+  try{window.bashiTrack&&window.bashiTrack('cotizacion')}catch(e){}
   window.open('https://wa.me/573245026518?text='+encodeURIComponent(txt),'_blank');
   m.className='msg ok';m.textContent='Listo. Se abrió WhatsApp con tu cotización; si no se abrió, escríbeme al +57 324 502 6518.';
 });

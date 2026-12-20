@@ -148,10 +148,11 @@
     un.addEventListener('submit', function(e){
       e.preventDefault();
       var n = (un.elements.nombre.value || '').trim(), c = (un.elements.contacto.value || '').trim(), m = un.querySelector('.msg');
+      var em = (un.elements.correo && un.elements.correo.value || '').trim();
       m.className = 'msg';
-      if (!n || !c){ m.textContent = 'Escribe tu nombre y tu WhatsApp o correo.'; m.classList.add('err'); return; }
+      if (!n || (!c && !em)){ m.textContent = 'Escribe tu nombre y tu WhatsApp o tu correo.'; m.classList.add('err'); return; }
       if (!un.elements.acepto.checked){ m.textContent = 'Marca la casilla de tratamiento de datos para continuar.'; m.classList.add('err'); return; }
-      send('/api/lead', { nombre: n, contacto: c, servicio: 'Recurso: ' + un.getAttribute('data-id'), detalle: '', web: un.elements.web.value, origen: location.pathname });
+      send('/api/lead', { nombre: n, contacto: c, correo: em, servicio: 'Recurso: ' + un.getAttribute('data-id'), detalle: '', web: un.elements.web.value, origen: location.pathname });
       send('/api/track', { e: 'descarga', p: location.pathname });
       try{ localStorage.setItem('bashi-unlock-' + un.getAttribute('data-id'), '1'); }catch(e){}
       abrir();

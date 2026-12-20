@@ -344,7 +344,7 @@ function renderLeads(){
   box.innerHTML=L.map(l=>{
     const wa=(l.contacto||"").replace(/[^0-9]/g,"");
     return '<div class="vid" style="align-items:flex-start"><div class="t"><b>'+esc(l.nombre)+' <span class="tag">'+esc(l.servicio||"")+'</span></b>'+
-      '<span>'+esc(new Date(l.t).toLocaleString("es-CO"))+' · '+esc(l.contacto||"sin contacto")+' · desde '+esc(l.origen||"")+(l.pais?' · '+esc(l.pais):'')+(l.ref?' · <b style="color:var(--green)">referido: '+esc(l.ref)+'</b>':'')+'</span>'+
+      '<span>'+esc(new Date(l.t).toLocaleString("es-CO"))+' · '+esc(l.contacto||"sin contacto")+(l.correo?' · <a href="mailto:'+esc(l.correo)+'" style="color:var(--green)">'+esc(l.correo)+'</a>':'')+' · desde '+esc(l.origen||"")+(l.pais?' · '+esc(l.pais):'')+(l.ref?' · <b style="color:var(--green)">referido: '+esc(l.ref)+'</b>':'')+'</span>'+
       (l.detalle?'<span style="display:block;margin-top:6px;color:var(--ink);white-space:normal">'+esc(l.detalle)+'</span>':'')+'</div>'+
       (wa.length>=8?'<a class="btn2" style="padding:9px 12px;text-decoration:none" target="_blank" href="https://wa.me/'+wa+'">Escribir</a>':'')+
       '<button class="btn2" data-k="'+esc(l.key)+'">Borrar</button></div>';

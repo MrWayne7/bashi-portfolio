@@ -288,3 +288,7 @@ body::before{content:"";position:fixed;inset:0;z-index:9997;pointer-events:none;
 .credline li small{font-size:12px;font-weight:400;opacity:.7;margin-left:4px}
 .copybox{position:relative;border:1px dashed var(--line);border-radius:12px;padding:18px 18px 18px;margin-top:12px;white-space:pre-line;line-height:1.55}
 .copybox + .btn{margin-top:10px}
+
+.pkp{font-size:24px;font-weight:700;color:var(--green);line-height:1.1;margin:2px 0 4px}
+.sesnav a{display:inline-block;margin:0 10px 0 0;font-size:14px;color:var(--dim-2)}
+.sesnav a:hover{color:var(--green)}
