@@ -408,7 +408,7 @@ function infoHtml(){
     '<div class="rows">'+
       '<div class="r"><span class="k">Instagram</span><a href="https://www.instagram.com/studiobashi/" target="_blank" rel="noopener">@studiobashi</a></div>'+
       '<div class="r"><span class="k">WhatsApp</span><a href="https://wa.me/573245026518" target="_blank" rel="noopener">+57 324 502 6518</a></div>'+
-      '<div class="r"><span class="k">Email</span><a href="mailto:hola@studiobashi.com">hola@studiobashi.com</a></div>'+
+      '<div class="r"><span class="k">Email</span><a href="mailto:contacto@studiobashi.com">contacto@studiobashi.com</a></div>'+
       '<div class="r"><span class="k">'+L('Base','Based in')+'</span><span style="color:var(--dim-2)">Bogotá, Colombia</span></div>'+
     '</div>'+
     '<div class="cta">'+
