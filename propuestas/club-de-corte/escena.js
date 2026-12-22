@@ -2,7 +2,7 @@
    El pelo es una sola malla instanciada; el corte se anota por hebra (aCut = segundo en que cayó). */
 (function () {
   'use strict';
-  var C = window.CDC, T = window.THREE; if (!C || !T) return;
+  var C = window.CDC, T = window.THREE, K = window.PROP; if (!C || !T) return;
   var escena = C.escena, fin = document.getElementById('fin3d'), pista = document.getElementById('pista');
   var lienzo = document.createElement('canvas'), R;
   try { R = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { addEventListener('resize', C.ajusta); return; }
@@ -52,7 +52,7 @@
     var pal = new T.Shape(); pal.moveTo(0, .04); pal.lineTo(-.7, .055); pal.absarc(-.74, 0, .06, Math.PI / 2, Math.PI * 1.5, false); pal.lineTo(0, -.04); pal.closePath();
     var pl = pon(ext(pal, .04, .02), oro, -.04, -.53, .16); pl.rotation.z = .3;
     var gc = document.createElement('canvas'); gc.width = 1024; gc.height = 160; var q = gc.getContext('2d');
-    q.font = '104px "Dela Gothic One"'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = '#2a1206'; q.fillText('CLUB DE CORTE', 512, 84, 1000);
+    q.font = '104px "' + K.fuente + '"'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = '#2a1206'; q.fillText(K.negocio.toUpperCase(), 512, 84, 1000);
     var gt = new T.CanvasTexture(gc); gt.anisotropy = 8;
     pon(new T.PlaneGeometry(1.5, .234), new T.MeshBasicMaterial({ map: gt, transparent: true, toneMapped: false, depthWrite: false }), -1.6, 0, .548).rotation.z = Math.PI;
   })();
@@ -77,13 +77,13 @@
   function dibuja() {
     var spans = C.ajusta(), b = escena.getBoundingClientRect(), k = Math.min(2, 2600 / (b.width * MARG)), w = b.width * MARG, h = b.height * MARG, x, i;
     tela.width = w * k; tela.height = h * k; x = tela.getContext('2d'); x.scale(k, k);
-    x.fillStyle = '#5a1020'; x.fillRect(0, 0, w, h);
+    x.fillStyle = K.col.fondo; x.fillRect(0, 0, w, h);
     x.strokeStyle = 'rgba(12,5,6,.34)'; x.lineWidth = 1; x.beginPath();
     for (i = 0; i < w * h / 34; i++) { var px = azar() * w, py = azar() * h; x.moveTo(px, py); x.lineTo(px + 1.7, py + 2.4); } x.stroke();
-    x.fillStyle = '#e6b24a'; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; lineas = [];
+    x.fillStyle = K.col.acento; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; lineas = [];
     var ox = b.width * (MARG - 1) / 2, oy = b.height * (MARG - 1) / 2;
     spans.forEach(function (s) {
-      var r = s.getBoundingClientRect(), fs = parseFloat(s.style.fontSize); x.font = fs + 'px "Dela Gothic One"';
+      var r = s.getBoundingClientRect(), fs = parseFloat(s.style.fontSize); x.font = fs + 'px "' + K.fuente + '"';
       var m = x.measureText(s.textContent), as = m.fontBoundingBoxAscent || fs * .88, de = m.fontBoundingBoxDescent || fs * .3;
       var base = r.top - b.top + (r.height - as - de) / 2 + as; x.fillText(s.textContent, r.left - b.left + ox, base + oy);
       var mitad = base - (m.actualBoundingBoxAscent || fs * .8) / 2;
