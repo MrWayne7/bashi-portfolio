@@ -23,3 +23,6 @@
 # Exactas a proposito: /fotos/<sesion>/, /fotos/img/ y los .json siguen sirviendo.
 /fotos /galeria/ 301
 /fotos/ /galeria/ 301
+# La galeria de Sabrositas es una sola, en espanol (2026-12-23).
+/en/work/sabrositas /work/sabrositas/ 301
+/en/work/sabrositas/ /work/sabrositas/ 301
