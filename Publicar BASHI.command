@@ -12,9 +12,22 @@ git push -q origin main && echo "Subido a GitHub." || echo "Aviso: no se pudo su
 TMP="$(mktemp -d)/bashi"
 mkdir -p "$TMP"
 rsync -a --exclude ".git" --exclude ".wrangler" --exclude ".DS_Store" --exclude "*.command" --exclude "limpieza-worker" --exclude ".gitignore" --exclude ".indexnow-key" ./ "$TMP/"
+RSYNC=$?
+ORIG=$(find . -type f -not -path "./.git/*" -not -path "./.wrangler/*" -not -path "./limpieza-worker/*" -not -path "*.command/*" -not -path "*/limpieza-worker/*" -not -path "*/.git/*" -not -path "*/.wrangler/*" -not -name ".DS_Store" -not -name "*.command" -not -name ".gitignore" -not -name ".indexnow-key" | wc -l | tr -d " ")
+COPIA=$(find "$TMP" -type f | wc -l | tr -d " ")
+if [ $RSYNC -ne 0 ] || [ "$ORIG" != "$COPIA" ] || [ ! -f "$TMP/functions/_middleware.js" ] || [ ! -f "$TMP/index.html" ]; then
+  echo ""
+  echo "=== NO SE PUBLICÓ: la copia del sitio quedó incompleta ($COPIA de $ORIG archivos). ==="
+  echo "=== Casi siempre es el disco lleno. Libera espacio y vuelve a intentar. La web en línea no se tocó. ==="
+  df -h / | tail -1
+  rm -rf "${TMP:h}"
+  exit 1
+fi
 cd "$TMP"
 npx --yes wrangler pages deploy . --project-name=bashi-portfolio --branch=main --commit-dirty=true
 STATUS=$?
+cd "${0:A:h}"
+rm -rf "${TMP:h}"
 
 if [ $STATUS -eq 0 ]; then
   cd "${0:A:h}"
