@@ -56,7 +56,7 @@
 
   /* ---- visor ---- */
   if (!window.HTMLDialogElement) return;
-  var d = document.createElement('dialog'), L = [], i = 0, foco;
+  var d = document.createElement('dialog'), L = [], i = 0, foco, volver;
   function ic(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>'; }
   d.className = 'sg-v';
   d.innerHTML = '<div class="sg-b"><b lang="es" aria-live="polite"></b><i></i><button type="button" class="x" aria-label="' + (en ? 'Close' : 'Cerrar') + '">' + ic('M5 5l14 14M19 5L5 19') +
@@ -79,7 +79,7 @@
     var a = e.target.closest('.sg-i'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); foco = a; L = [].slice.call(a.closest('.sg-p').querySelectorAll('.sg-i')); i = L.indexOf(a);
     var hv = document.querySelector('.sg-hero video'); if (hv) hv.pause();
-    history.pushState({ sg: 1 }, ''); document.documentElement.style.overflow = 'hidden'; d.showModal(); pon(0);
+    history.scrollRestoration = 'manual'; history.pushState({ sg: 1 }, ''); document.documentElement.style.overflow = 'hidden'; d.showModal(); pon(0);
   });
   d.querySelector('.x').onclick = function(){ d.close(); };
   d.querySelector('.pv').onclick = function(){ ir(-1); };
@@ -87,9 +87,14 @@
   d.addEventListener('close', function(){
     limpia(); document.documentElement.style.overflow = '';
     var a = L[i] && !L[i].hidden ? L[i] : foco; if (a) a.focus({ preventScroll: false });
+    var y = scrollY; volver = function(){ scrollTo({ top: y, behavior: 'instant' }); };
     if (history.state && history.state.sg) history.back();
   });
-  addEventListener('popstate', function(){ if (d.open) d.close(); });
+  addEventListener('popstate', function(){
+    if (d.open) d.close();
+    /* al cerrar, quedarse en la pieza y no saltar al inicio de la sección */
+    setTimeout(function(){ if (volver) volver(); volver = null; history.scrollRestoration = 'auto'; }, 0);
+  });
   d.addEventListener('keydown', function(e){
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); ir(e.key === 'ArrowRight' ? 1 : -1); }
   }, true);
