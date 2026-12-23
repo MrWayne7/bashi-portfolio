@@ -121,7 +121,7 @@
       var items = L.filter(function(x){ return !f || !x.servicio || x.servicio === f; }).slice(0, 6);
       if (!items.length) return;
       box.querySelector('.tlist').innerHTML = items.map(function(x){
-        return '<figure class="tst"><blockquote>“' + esc(x.texto) + '”</blockquote><figcaption><b>' + esc(x.nombre) + '</b>' + (x.rol ? '<span>' + esc(x.rol) + '</span>' : '') +
+        return '<figure class="tst">' + (x.resultado ? '<strong class="res">' + esc(x.resultado) + '</strong>' : '') + '<blockquote>“' + esc(x.texto) + '”</blockquote><figcaption><b>' + esc(x.nombre) + '</b>' + (x.rol ? '<span>' + esc(x.rol) + '</span>' : '') +
           (x.caso ? '<a href="' + (en ? '/en' : '') + '/work/' + esc(x.caso.replace(/^\/?(work\/)?|\/$/g, '')) + '/">' + (en ? 'See the case' : 'Ver el caso') + '</a>' : '') + '</figcaption></figure>';
       }).join('');
       box.hidden = false;

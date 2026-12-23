@@ -5,7 +5,7 @@ const H = { "content-type": "application/json; charset=utf-8" };
 const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 const url = v => { v = cut(v, 400); return /^https:\/\//.test(v) ? v : ""; };
 const LIMPIAR = {
-  testimonios: t => ({ nombre: cut(t.nombre, 60), rol: cut(t.rol, 80), texto: cut(t.texto, 500), caso: cut(t.caso, 80).replace(/[^a-z0-9\/\-]/g, ""), servicio: cut(t.servicio, 30) }),
+  testimonios: t => ({ nombre: cut(t.nombre, 60), rol: cut(t.rol, 80), texto: cut(t.texto, 500), resultado: cut(t.resultado, 90), caso: cut(t.caso, 80).replace(/[^a-z0-9\/\-]/g, ""), servicio: cut(t.servicio, 30) }),
   tienda: p => ({ id: cut(p.id, 40).replace(/[^a-z0-9\-]/g, ""), nombre: cut(p.nombre, 80), precio: cut(p.precio, 30), desc: cut(p.desc, 400), img: url(p.img), link: url(p.link) })
 };
 export async function onRequest({ request, env, params }) {

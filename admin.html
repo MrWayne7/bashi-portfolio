@@ -192,6 +192,7 @@ a.btn2{display:inline-block;text-decoration:none;font-family:"Share Tech Mono",m
       <p class="sub">Solo testimonios reales, con permiso de la persona. Salen en la portada, en la página del servicio elegido y en contacto.</p>
       <div class="row"><div><label>Nombre</label><input id="t_nombre" placeholder="Santa Mykah"></div><div><label>Rol o marca (opcional)</label><input id="t_rol" placeholder="Artista · Miami"></div></div>
       <label>Lo que dijo</label><input id="t_texto" placeholder="Texto del testimonio">
+      <label>Qué pasó después (opcional, solo el dato que dio el cliente)</label><input id="t_res" maxlength="90" placeholder="40 mensajes en la primera semana">
       <div class="row"><div><label>Servicio</label><select id="t_serv"><option value="">Todos</option><option value="videoclips">Videoclips</option><option value="comerciales">Reels y comerciales</option><option value="fotografia">Fotografía</option><option value="bodas">Bodas</option><option value="paginas-web">Páginas web</option></select></div>
       <div><label>Caso (opcional)</label><input id="t_caso" placeholder="santa-mykah"></div></div>
       <div style="margin-top:14px"><button class="btn" onclick="addT()">+ Agregar</button></div>
@@ -318,11 +319,11 @@ function thumb(id){return "https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";}
 let LISTS={testimonios:[],tienda:[]};
 async function loadLists(){ for(const k of ["testimonios","tienda"]){ try{ LISTS[k]=await (await fetch("/api/lista/"+k,{cache:"no-store"})).json(); }catch(e){} } renderT(); renderP(); }
 function renderT(){ const L=LISTS.testimonios; $("tEmpty").style.display=L.length?"none":"block";
-  $("tList").innerHTML=L.map((t,i)=>'<div class="vid" style="align-items:flex-start"><div class="t"><b>'+esc(t.nombre)+(t.servicio?' <span class="tag">'+esc(t.servicio)+'</span>':'')+'</b><span style="white-space:normal">“'+esc(t.texto)+'”'+(t.rol?' — '+esc(t.rol):'')+'</span></div><button class="btn2" onclick="LISTS.testimonios.splice('+i+',1);renderT()">Quitar</button></div>').join(""); }
+  $("tList").innerHTML=L.map((t,i)=>'<div class="vid" style="align-items:flex-start"><div class="t"><b>'+esc(t.nombre)+(t.servicio?' <span class="tag">'+esc(t.servicio)+'</span>':'')+'</b><span style="white-space:normal">'+(t.resultado?'['+esc(t.resultado)+'] ':'')+'“'+esc(t.texto)+'”'+(t.rol?' — '+esc(t.rol):'')+'</span></div><button class="btn2" onclick="LISTS.testimonios.splice('+i+',1);renderT()">Quitar</button></div>').join(""); }
 function renderP(){ const L=LISTS.tienda; $("pEmpty").style.display=L.length?"none":"block";
   $("pList").innerHTML=L.map((p,i)=>'<div class="vid"><div class="t"><b>'+esc(p.nombre)+' <span class="tag">'+esc(p.precio)+'</span></b><span>'+esc(p.link)+'</span></div><button class="btn2" onclick="LISTS.tienda.splice('+i+',1);renderP()">Quitar</button></div>').join(""); }
-function addT(){ const t={nombre:$("t_nombre").value.trim(),rol:$("t_rol").value.trim(),texto:$("t_texto").value.trim(),servicio:$("t_serv").value,caso:$("t_caso").value.trim()};
-  if(!t.nombre||!t.texto){toast("Falta el nombre o el texto");return;} LISTS.testimonios.push(t); ["t_nombre","t_rol","t_texto","t_caso"].forEach(i=>$(i).value=""); renderT(); toast("Agregado: falta guardar"); }
+function addT(){ const t={nombre:$("t_nombre").value.trim(),rol:$("t_rol").value.trim(),texto:$("t_texto").value.trim(),servicio:$("t_serv").value,caso:$("t_caso").value.trim(),resultado:$("t_res").value.trim()};
+  if(!t.nombre||!t.texto){toast("Falta el nombre o el texto");return;} LISTS.testimonios.push(t); ["t_nombre","t_rol","t_texto","t_caso","t_res"].forEach(i=>$(i).value=""); renderT(); toast("Agregado: falta guardar"); }
 function addP(){ const p={nombre:$("p_nombre").value.trim(),precio:$("p_precio").value.trim(),desc:$("p_desc").value.trim(),link:$("p_link").value.trim(),img:$("p_img").value.trim()};
   p.id=p.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
   if(!p.nombre||!/^https:\/\//.test(p.link)){toast("Falta el nombre o el enlace de pago (https://)");return;} LISTS.tienda.push(p); ["p_nombre","p_precio","p_desc","p_link","p_img"].forEach(i=>$(i).value=""); renderP(); toast("Agregado: falta guardar"); }

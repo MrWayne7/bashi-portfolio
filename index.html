@@ -624,6 +624,22 @@ a.mitem{display:block;text-decoration:none}
 .li-desde span{font-size:13px;color:var(--dim-2)}.li-desde b{font-size:16px;color:var(--green)}
 .li-desde em{align-self:center;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:640px){.li-feat{grid-template-columns:1fr 1fr}.li-feat .lf:nth-child(3){display:none}.li-desde a{min-width:calc(50% - 4px);flex:1 1 calc(50% - 4px)}}
+/* ===== v55: reel en la portada ===== */
+.li-reel{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:22px 0 0;padding:0;border:0;border-radius:10px;overflow:hidden;background:#000;cursor:pointer;color:#fff;text-align:left}
+.li-reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.li-reel:hover img{transform:scale(1.03)}
+.li-reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 46%);pointer-events:none}
+.li-reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.lr-pl{position:absolute;left:50%;top:50%;z-index:2;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.li-reel:hover .lr-pl{transform:scale(1.08)}
+.lr-pl svg{width:28px;height:28px;margin-left:4px;fill:#000}
+.lr-cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-family:var(--disp)}
+.lr-cap b{font-size:clamp(17px,1.8vw,22px);letter-spacing:-.01em}
+.lr-cap i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.li-reel:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.ptst .tst .res{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.1;letter-spacing:-.02em;color:var(--green);margin:0 0 8px}
+@media (max-width:640px){.lr-pl{width:60px;height:60px;margin:-30px 0 0 -30px}.lr-pl svg{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){.li-reel img,.lr-pl{transition:none}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zk09zm4urf");</script>
 </head>
@@ -645,12 +661,12 @@ a.mitem{display:block;text-decoration:none}
 <button class="skip" id="skip" style="display:none">SKIP &#9656;</button>
 
 <header class="header">
-  <div class="side"><a href="/work/" onclick="go('all');return false" data-i18n="archive">Archive</a></div>
+  <div class="side"><a href="/work/" onclick="go('all');return false" data-i18n="archive">Archivo</a></div>
   <div>
     <div class="wordmark" onclick="go('all')">BASHI<span class="b-cur">_</span></div>
-    <div class="tagline" data-i18n="tagline">Films &middot; Photography &middot; Edit</div>
+    <div class="tagline" data-i18n="tagline">Cine &middot; Fotografía &middot; Edición</div>
   </div>
-  <div class="side right"><a href="/sobre-mi/" onclick="go('info');return false" data-i18n="info">Information</a></div>
+  <div class="side right"><a href="/sobre-mi/" onclick="go('info');return false" data-i18n="info">Información</a></div>
 </header>
 <button class="themebtn" onclick="toggleTheme()" aria-label="Cambiar tema" title="Tema claro/oscuro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button>
 <button class="langbtn" onclick="toggleLang()" aria-label="EN · cambiar idioma">EN</button>
@@ -662,11 +678,12 @@ a.mitem{display:block;text-decoration:none}
 <section class="lead-in" aria-labelledby="li-h1">
     <p class="li-k" data-en="Director · Editor · Photographer">Director · Editor · Fotógrafo</p>
     <h1 id="li-h1" data-en="Music video director and videographer in Bogotá.">Director de videoclips y videógrafo en Bogotá.</h1>
+    <button class="yt li-reel" type="button" data-yt="Pr-sK1fzX6Y" aria-label="Reproducir el reel de BASHI" onclick="window.bashiTrack&&bashiTrack('reel_portada');window.clarity&&clarity('event','reel_portada')"><img src="https://i.ytimg.com/vi_webp/Pr-sK1fzX6Y/maxresdefault.webp" alt="Fotograma del videoclip «Alpha» de Santa Mykah, dirigido por BASHI" width="1280" height="720" fetchpriority="high" decoding="async"><span class="lr-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="lr-cap"><b data-en="Play the reel">Ver el reel</b><i data-en="Santa Mykah, «Alpha» · music video">Santa Mykah, «Alpha» · videoclip</i></span></button>
     <p data-en="I shot in Miami, New York and Santo Domingo before setting up in Bogotá: 111 photo sessions and music videos for artists you already know. I also record vocals and make beats, so I understand the song before the image.">Grabé en Miami, Nueva York y Santo Domingo antes de montarme en Bogotá: 111 sesiones de fotos y videoclips para artistas que ya conoces. También grabo voces y hago beats, así que entiendo la canción antes que la imagen.</p>
     <div class="li-acts">
       <a class="btn" href="https://wa.me/573245026518?text=Hola%20BASHI%2C%20vengo%20de%20la%20portada%20de%20tu%20p%C3%A1gina%20y%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener" data-en="Get a quote on WhatsApp">Cotizar por WhatsApp</a>
       <a class="btn ghost" href="/paquetes/" data-en="Packages &amp; pricing">Paquetes y precios</a>
-      <a class="btn ghost" href="/reel/" data-en="Watch the reel">Ver el reel</a>
+      <a class="btn ghost" href="/reel/" data-en="More videos">Más videos</a>
     </div>
     <div class="li-cred"><span class="li-h" data-en="I've worked with">He trabajado con</span>
       <ul><li>Kanye West</li><li>North West</li><li>French Montana</li><li>Offset</li><li>Asian Doll</li><li>Javiielo</li><li>Samsung<sup>*</sup></li><li>Tudor<sup>*</sup></li><li>Cervecería Nacional<sup>*</sup></li></ul>
@@ -759,7 +776,7 @@ a.mitem{display:block;text-decoration:none}
 <script src="/assets/app.js?v=40" defer></script>
 
 <a id="wafab" href="https://wa.me/573245026518?text=Hola%20BASHI%2C%20vengo%20de%20la%20portada%20de%20tu%20p%C3%A1gina%20y%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="27" height="27" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.8L.5 31.5l7.9-2.1c2.3 1.2 4.9 1.9 7.6 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.9-13.1 13.1-13.1 3.5 0 6.8 1.4 9.3 3.9 2.5 2.5 3.9 5.8 3.9 9.3-.1 7.2-6 13-13.2 13zm7.2-9.8c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.7.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9 0 1.7 1.2 3.3 1.4 3.6.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .8.8.3 1.6.2 2.2.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/></svg></a>
-<script src="/assets/t.js?v=39" defer></script>
+<script src="/assets/t.js?v=41" defer></script>
 <script src="/assets/fx.js?v=39" defer></script>
 <script src="/assets/desde.js?v=39" defer></script>
 </body>

@@ -292,3 +292,5 @@ body::before{content:"";position:fixed;inset:0;z-index:9997;pointer-events:none;
 .pkp{font-size:24px;font-weight:700;color:var(--green);line-height:1.1;margin:2px 0 4px}
 .sesnav a{display:inline-block;margin:0 10px 0 0;font-size:14px;color:var(--dim-2)}
 .sesnav a:hover{color:var(--green)}
+
+.tst .res{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.1;letter-spacing:-.02em;color:var(--green-ink);margin:0 0 8px}
