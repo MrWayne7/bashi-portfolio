@@ -148,28 +148,29 @@
       });
 
       // La foto de foco crece de 38vmin a pantalla completa, con la seccion fija.
-      gsap.fromTo("#foco-fig", { width: "38vmin" }, {
-        width: "100vw", ease: "none",
-        scrollTrigger: { trigger: "#foco", start: "top top", end: "+=130%", pin: true, scrub: 1, invalidateOnRefresh: true }
+      // Lo fijo lo hace position:sticky y el tamano es una escala: nada se mueve de sitio.
+      var tira = $("#tira-in"), tiraSec = $("#tira");
+      var dist = function(){ return Math.max(0, tira.scrollWidth - innerWidth + 40); };
+      var alto = function(){ tiraSec.style.height = (dist() + $("#tira-fija").offsetHeight) + "px"; };
+      document.documentElement.classList.add("mueve");
+      alto();
+      ScrollTrigger.addEventListener("refreshInit", alto);
+      gsap.fromTo("#foco-fig", { scale: function(){ return .38 * Math.min(innerWidth, innerHeight) / innerWidth; } }, {
+        scale: 1, ease: "none",
+        scrollTrigger: { trigger: "#foco", start: "top top", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true }
       });
 
       // La tira: el scroll vertical la mueve en horizontal.
-      var tira = $("#tira-in");
-      var dist = function(){ return Math.max(0, tira.scrollWidth - innerWidth + 40); };
       gsap.to(tira, {
         x: function(){ return -dist(); }, ease: "none",
-        scrollTrigger: {
-          trigger: "#tira", start: "top top",
-          end: function(){ return "+=" + dist(); },
-          pin: true, scrub: 1, invalidateOnRefresh: true
-        }
+        scrollTrigger: { trigger: "#tira", start: "top top", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true }
       });
     } else if(reduce){
       // Sin movimiento: la tira se desliza con el dedo y ya.
-      $("#tira").style.height = "auto";
+      $("#tira-fija").style.height = "auto";
       $("#tira-in").style.position = "static";
       $("#tira-in").style.overflowX = "auto";
-      $("#tira").style.overflow = "auto";
+      $("#tira-fija").style.overflow = "auto";
     }
 
     Promise.race([listo, tope]).then(function(){

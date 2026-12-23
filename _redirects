@@ -19,4 +19,7 @@
 # y /fotos/indice.json, y el comodin tambien los taparia.
 /base-videos.json / 302
 /base-pricing.json / 302
-
+# /galeria/ reemplaza a la portada vieja de fotos (decision de Sebas, 2026-12-20).
+# Exactas a proposito: /fotos/<sesion>/, /fotos/img/ y los .json siguen sirviendo.
+/fotos /galeria/ 301
+/fotos/ /galeria/ 301

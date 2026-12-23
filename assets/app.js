@@ -204,7 +204,10 @@ function rerenderAll(){
 function toggleLang(){ lang=lang==="en"?"es":"en"; try{localStorage.setItem("bashi-lang",lang);}catch(e){} rerenderAll(); }
 
 let state={view:"sel", rubro:null, tipo:null, client:null};
-let currentList=[]; let shown=0; const BATCH=30; let moreIO=null;
+let currentList=[]; let shown=0; const BATCH=window.matchMedia("(max-width:760px)").matches?12:30; let moreIO=null;
+/* Deja pintar primero la respuesta al toque y despues hace el trabajo pesado. */
+let turno=0;
+function despues(f){ const n=++turno; requestAnimationFrame(()=>setTimeout(()=>{ if(n===turno) f(); },0)); }
 
 function ytThumb(id){return "https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";}
 function ytEmbed(v,muted){
@@ -296,7 +299,7 @@ function appendBatch(){
   }
   grid.insertAdjacentHTML("beforeend",html);
   shown=end;
-  if(window.gsap){ const added=Array.prototype.slice.call(grid.children,start); if(added.length) gsap.from(added,{opacity:0,y:16,duration:.4,stagger:0.03,ease:"power2.out",overwrite:true}); }
+  if(window.gsap){ const added=Array.prototype.slice.call(grid.children,start); if(added.length) gsap.from(added.slice(0,8),{opacity:0,y:16,duration:.4,stagger:0.03,ease:"power2.out",overwrite:true}); }
   if(shown>=currentList.length){ const s=document.getElementById("more-sentinel"); if(s)s.remove(); if(moreIO)moreIO.disconnect(); }
   else if(moreIO){ const s=document.getElementById("more-sentinel"); if(s){ moreIO.unobserve(s); moreIO.observe(s); } }
 }
@@ -376,7 +379,8 @@ function openItem(idx){
     const horiz=(orientOf(v)==="h");
     inner.classList.toggle("vert",!horiz);
     stage.className="stage"+(horiz?" horiz":"");
-    stage.innerHTML='<iframe src="'+ytEmbed(v,false)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    stage.innerHTML='';const video='<iframe src="'+ytEmbed(v,false)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    despues(()=>{ if(box.classList.contains("open")&&+box.dataset.idx===idx) stage.innerHTML=video; });
   }
   const cs=caseSlug(v.client);
   cap.innerHTML='<span class="t">'+v.title+'</span>'+(v.client?('<span>'+v.client+'</span>'):'')+'<span>'+(COUNTRY_FULL[v.country]||'')+'</span>'+(cs?'<a class="caselink" href="/work/'+cs+'/">'+L('Ver el caso','View the case')+' &rsaquo;</a>':'');
@@ -447,12 +451,12 @@ function infoHtml(){
 function go(where){
   if(where==="info"){
     state.view="info";
-    document.getElementById("app").innerHTML=infoHtml();
     refreshNav();
-    history.replaceState(null,"","#info");window.scrollTo({top:0});return;
+    history.replaceState(null,"","#info");
+    despues(()=>{document.getElementById("app").innerHTML=infoHtml();window.scrollTo({top:0});});return;
   }
   state.view="sel";state.rubro=null;state.tipo=null;state.client=null;
-  refreshNav();apply();window.scrollTo({top:0});
+  refreshNav();despues(()=>{apply();window.scrollTo({top:0});});
 }
 function refreshNav(){ buildMenu(); buildSubfilter(); }
 function buildMenu(){
@@ -505,13 +509,13 @@ document.getElementById("menu").addEventListener("click",e=>{
   if(act==="sel"){ state.view="sel"; state.rubro=null; }
   else if(act==="all"){ state.view="all"; state.rubro=null; }
   else if(act.indexOf("rubro:")===0){ state.view="rubro"; state.rubro=act.slice(6); }
-  refreshNav(); apply(); window.scrollTo({top:0});
+  refreshNav(); despues(()=>{ apply(); window.scrollTo({top:0}); });
 });
 document.getElementById("subfilter").addEventListener("click",e=>{
   const b=e.target.closest(".slink"); if(!b) return;
   if(b.dataset.tipo!==undefined){ state.tipo=b.dataset.tipo==="all"?null:b.dataset.tipo; }
   if(b.dataset.client!==undefined){ state.client=b.dataset.client==="all"?null:b.dataset.client; }
-  refreshNav(); apply();
+  refreshNav(); despues(apply);
 });
 function syncChips(){ refreshNav(); }
 function buildClientFilter(){ refreshNav(); }
@@ -679,10 +683,10 @@ function openWeb(){
   state.view="web"; state.rubro=null; state.tipo=null; state.client=null;
   refreshNav();
   history.replaceState(null,"","#web");
-  window.scrollTo({top:0});
-  renderWeb();
+  despues(()=>{ window.scrollTo({top:0}); renderWeb(); });
 }
 function openPrices(){
+  turno++;
   state.view="prices";
   if(document.getElementById("menu")) refreshNav();
   history.replaceState(null,"","#prices");

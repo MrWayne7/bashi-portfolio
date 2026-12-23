@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Archivo de fotografía — BASHI</title>
+<title>Galería de fotografía: artistas, retrato y marcas | BASHI</title>
 <meta name="description" content="1.469 fotos en 111 sesiones: artistas, retrato, marcas, noche y playa. Bogotá, Miami y Santo Domingo. Mira el archivo completo y cotiza tu sesión.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://studiobashi.com/galeria/">
+<link rel="alternate" hreflang="es" href="https://studiobashi.com/galeria/">
+<link rel="alternate" hreflang="en" href="https://studiobashi.com/en/photos/">
 <meta property="og:title" content="Archivo de fotografía — BASHI">
 <meta property="og:description" content="1.469 fotos en 111 sesiones: artistas, retrato, marcas, noche y playa.">
 <meta property="og:type" content="website">
@@ -63,16 +65,26 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .cats strong{display:block;font-family:var(--disp);font-weight:700;font-size:17px;margin-bottom:8px}
 .cats span{display:block;color:var(--dim);font-size:13px;line-height:1.55}
 .esq-tl{top:var(--pad);left:var(--pad)}
+a.esq{color:var(--ink);padding:10px 0;margin-top:-10px}
+.lista-az{list-style:none;margin:0;padding:0;columns:5 170px;column-gap:24px;font-size:13px}
+.lista-az a{display:block;padding:7px 0;color:var(--dim)}
+.lista-az a:hover,.lista-az a:focus-visible{color:var(--green)}
 .esq-tr{top:var(--pad);right:var(--pad);text-align:right}
 
 /* una sola foto que crece: el momento de respiro */
-.foco{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center}
-.foco figure{margin:0;width:38vmin;will-change:transform}
+/* foco y tira quedan fijas con sticky: con el pin de ScrollTrigger la pagina daba un salto */
+.foco{position:relative}
+.foco-fija{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center}
+.foco figure{margin:0;width:38vmin}
+.mueve .foco{height:230svh}
+.mueve .foco-fija,.mueve .tira-fija{position:sticky;top:0}
+.mueve .foco figure{width:100vw;will-change:transform}
 .foco img{width:100%;height:auto;border-radius:6px}
 .foco figcaption{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 60px);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);z-index:3}
 
 /* la tira: scroll vertical que avanza en horizontal */
-.tira{position:relative;height:100svh;overflow:hidden}
+.tira{position:relative}
+.tira-fija{position:relative;height:100svh;overflow:hidden}
 .tira-in{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;gap:clamp(12px,2vw,28px);padding:0 var(--pad);will-change:transform}
 .tira-cab{position:absolute;top:var(--pad);left:var(--pad);z-index:4}
 .tira-cab h2{font-family:var(--disp);font-weight:700;font-size:clamp(24px,4vw,44px);margin:0;letter-spacing:-.02em}
@@ -136,7 +148,7 @@ window.HEROES = /*HEROES_INICIO*/[{"src":"/fotos/img/ambrosia/ambrosia-fotografo
   <div class="hero-wrap" id="hero-wrap">
     <img class="hero-img" id="hero-img" width="1000" height="1500" alt="" fetchpriority="high">
   </div>
-  <span class="esq esq-tl">BASHI — archivo</span>
+  <a class="esq esq-tl" href="/">BASHI — inicio</a>
   <span class="esq esq-tr" id="conteo">111 sesiones<br>1.469 fotos</span>
   <div class="hero-txt">
     <h1 class="titulo" id="titulo">FOTOS</h1>
@@ -145,15 +157,19 @@ window.HEROES = /*HEROES_INICIO*/[{"src":"/fotos/img/ambrosia/ambrosia-fotografo
 </header>
 
 <section class="foco" id="foco">
+ <div class="foco-fija">
   <figure id="foco-fig">
     <img id="foco-img" width="1000" height="1500" alt="" loading="lazy" decoding="async">
   </figure>
   <figcaption>Una sesión entera, no la foto que quedó bien</figcaption>
+ </div>
 </section>
 
 <section class="tira" id="tira">
+ <div class="tira-fija" id="tira-fija">
   <div class="tira-cab"><h2>El rollo</h2><span id="tira-n">cargando</span></div>
   <div class="tira-in" id="tira-in"></div>
+ </div>
 </section>
 
 <section class="seccion" id="indice">
@@ -174,13 +190,19 @@ window.HEROES = /*HEROES_INICIO*/[{"src":"/fotos/img/ambrosia/ambrosia-fotografo
   </div>
 </section>
 
+<section class="seccion" id="lista">
+  <h2>Sesiones por nombre</h2>
+  <p class="lead">Cada una tiene su página, con el lugar y todas las fotos.</p>
+  <ul class="lista-az"><li><a href="/fotos/9am-banger/">9Am Banger</a></li><li><a href="/fotos/ace/">Ace</a></li><li><a href="/fotos/adonis/">Adonis</a></li><li><a href="/fotos/ale-m/">Ale M</a></li><li><a href="/fotos/alex-wynwood/">Alex Wynwood</a></li><li><a href="/fotos/allanys/">Allanys</a></li><li><a href="/fotos/ambrosia/">Ambrosia</a></li><li><a href="/fotos/angie-silva/">Angie Silva</a></li><li><a href="/fotos/apolo-essene/">Apolo Essene</a></li><li><a href="/fotos/bad-art/">Bad Art</a></li><li><a href="/fotos/bahia-miami/">Bahia Miami</a></li><li><a href="/fotos/bamenez/">Bamenez</a></li><li><a href="/fotos/barberia/">Barberia</a></li><li><a href="/fotos/beno/">Beno</a></li><li><a href="/fotos/blackcastle/">Blackcastle</a></li><li><a href="/fotos/blurry/">Blurry</a></li><li><a href="/fotos/boat/">Boat</a></li><li><a href="/fotos/boxeo/">Boxeo</a></li><li><a href="/fotos/bronx/">Bronx</a></li><li><a href="/fotos/bugatti/">Bugatti</a></li><li><a href="/fotos/cami/">Cami</a></li><li><a href="/fotos/carriel/">Carriel</a></li><li><a href="/fotos/cbking/">Cbking</a></li><li><a href="/fotos/cinematica/">Cinematica</a></li><li><a href="/fotos/cocteles/">Cocteles</a></li><li><a href="/fotos/conferencia-nyc/">Conferencia Nyc</a></li><li><a href="/fotos/dani-rodriguez/">Dani Rodriguez</a></li><li><a href="/fotos/deyeici/">Deyeici</a></li><li><a href="/fotos/deyeici-apollo/">Deyeici Apollo</a></li><li><a href="/fotos/diosa/">Diosa</a></li><li><a href="/fotos/dj-envigado/">Dj Envigado</a></li><li><a href="/fotos/dj-ralph/">Dj Ralph</a></li><li><a href="/fotos/dj-van/">Dj Van</a></li><li><a href="/fotos/ducati/">Ducati</a></li><li><a href="/fotos/duty/">Duty</a></li><li><a href="/fotos/el-artesano/">El Artesano</a></li><li><a href="/fotos/el-divertido/">El Divertido</a></li><li><a href="/fotos/el-titan/">El Titan</a></li><li><a href="/fotos/elixir/">Elixir</a></li><li><a href="/fotos/eney/">Eney</a></li><li><a href="/fotos/essene/">Essene</a></li><li><a href="/fotos/essene-kevin/">Essene Kevin</a></li><li><a href="/fotos/estudio/">Estudio</a></li><li><a href="/fotos/eugenia/">Eugenia</a></li><li><a href="/fotos/event/">Event</a></li><li><a href="/fotos/ezequiel/">Ezequiel</a></li><li><a href="/fotos/fabolous/">Fabolous</a></li><li><a href="/fotos/fanny-transform/">Fanny Transform</a></li><li><a href="/fotos/ferrari/">Ferrari</a></li><li><a href="/fotos/fondo-blanco/">Fondo Blanco</a></li><li><a href="/fotos/fz/">Fz</a></li><li><a href="/fotos/gelen/">Gelen</a></li><li><a href="/fotos/genesis/">Genesis</a></li><li><a href="/fotos/golden-hour/">Golden Hour</a></li><li><a href="/fotos/green-party/">Green Party</a></li><li><a href="/fotos/gym/">Gym</a></li><li><a href="/fotos/hfm/">Hfm</a></li><li><a href="/fotos/high-line/">High Line</a></li><li><a href="/fotos/house/">House</a></li><li><a href="/fotos/j-sanchez/">J Sanchez</a></li><li><a href="/fotos/jaidexx/">Jaidexx</a></li><li><a href="/fotos/jaime-cuadra/">Jaime Cuadra</a></li><li><a href="/fotos/javiielo/">Javiielo</a></li><li><a href="/fotos/jimmy/">Jimmy</a></li><li><a href="/fotos/jineth-apollo/">Jineth Apollo</a></li><li><a href="/fotos/joaco/">Joaco</a></li><li><a href="/fotos/jpp/">Jpp</a></li><li><a href="/fotos/kiko/">Kiko</a></li><li><a href="/fotos/la-nave/">La Nave</a></li><li><a href="/fotos/la-nea/">La Nea</a></li><li><a href="/fotos/legend-flow/">Legend Flow</a></li><li><a href="/fotos/lex/">Lex</a></li><li><a href="/fotos/lkk/">Lkk</a></li><li><a href="/fotos/loui/">Loui</a></li><li><a href="/fotos/macuto/">Macuto</a></li><li><a href="/fotos/malibu/">Malibu</a></li><li><a href="/fotos/master/">Master</a></li><li><a href="/fotos/matthiew/">Matthiew</a></li><li><a href="/fotos/maxi/">Maxi</a></li><li><a href="/fotos/meechie/">Meechie</a></li><li><a href="/fotos/miami-calle/">Miami Calle</a></li><li><a href="/fotos/mike-toks/">Mike Toks</a></li><li><a href="/fotos/mision-hip-hop/">Mision Hip Hop</a></li><li><a href="/fotos/moda-miami/">Moda Miami</a></li><li><a href="/fotos/myke-navaja/">Myke Navaja</a></li><li><a href="/fotos/noche-de-estudio/">Noche De Estudio</a></li><li><a href="/fotos/nueva-york/">Nueva York</a></li><li><a href="/fotos/pilates/">Pilates</a></li><li><a href="/fotos/playa/">Playa</a></li><li><a href="/fotos/prodguille/">Prodguille</a></li><li><a href="/fotos/reverse/">Reverse</a></li><li><a href="/fotos/rich-milano/">Rich Milano</a></li><li><a href="/fotos/rpm/">Rpm</a></li><li><a href="/fotos/ryan-castro-show/">Ryan Castro Show</a></li><li><a href="/fotos/sancocho/">Sancocho</a></li><li><a href="/fotos/santa-mykah/">Santa Mykah</a></li><li><a href="/fotos/savage-studios/">Savage Studios</a></li><li><a href="/fotos/south-beach/">South Beach</a></li><li><a href="/fotos/studio-milagro/">Studio Milagro</a></li><li><a href="/fotos/sube/">Sube</a></li><li><a href="/fotos/sundoons/">Sundoons</a></li><li><a href="/fotos/tiago/">Tiago</a></li><li><a href="/fotos/times-square/">Times Square</a></li><li><a href="/fotos/tincho/">Tincho</a></li><li><a href="/fotos/titineo/">Titineo</a></li><li><a href="/fotos/todays/">Todays</a></li><li><a href="/fotos/trapdunga/">Trapdunga</a></li><li><a href="/fotos/views/">Views</a></li><li><a href="/fotos/yablo-donatello/">Yablo Donatello</a></li><li><a href="/fotos/zahir/">Zahir</a></li><li><a href="/fotos/zyggy/">Zyggy</a></li></ul>
+</section>
+
 <div class="barra">
   <span><b id="barra-n">1.469</b> fotos · <span id="barra-s">111</span> sesiones</span>
   <a class="cta" href="/contacto/" id="cta-barra">Cotizar una sesión</a>
 </div>
 
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de fotos">
-  <div class="visor-top"><span id="v-titulo"></span><a id="v-pagina" href="/fotos/" rel="noopener">Ver la sesión completa</a><button id="v-cerrar" aria-label="Cerrar visor">Cerrar</button></div>
+  <div class="visor-top"><span id="v-titulo"></span><a id="v-pagina" href="/galeria/" rel="noopener">Ver la sesión completa</a><button id="v-cerrar" aria-label="Cerrar visor">Cerrar</button></div>
   <div class="visor-mid"><img id="v-img" alt=""></div>
   <div class="visor-bot">
     <span id="v-pos"></span>
@@ -192,7 +214,7 @@ window.HEROES = /*HEROES_INICIO*/[{"src":"/fotos/img/ambrosia/ambrosia-fotografo
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script defer src="/galeria/galeria.js?v=3"></script>
+<script defer src="/galeria/galeria.js?v=4"></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zk09zm4urf");</script>
 </body>
 </html>
