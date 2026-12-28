@@ -1,4 +1,4 @@
-/* BASHI v56 · precios "desde" por grupo y precio por paquete.
+/* BASHI v57 · precios "desde" por grupo y precio por paquete.
    Colombia: precios fijos en pesos (CO, abajo). No se convierten desde dólares y no dependen del panel.
    Los demás países, o si falla la API: la lista en dólares. */
 (function(){
@@ -69,7 +69,24 @@
     a.href="https://wa.me/573245026518?text="+encodeURIComponent(EN?"Hi BASHI, I came from your pricing page and I'm interested in \u00ab"+n+"\u00bb.":"Hola BASHI, vengo de la página de paquetes y me interesa \u00ab"+n+"\u00bb ("+g+").");
     a.target="_blank";a.rel="noopener";d.appendChild(a);return d;
   }
+  /* data-cop="texto con {Grupo|Paquete}": en Colombia reemplaza el texto del elemento; afuera vuelve el original.
+     data-cop-wa="mensaje" hace lo mismo con el mensaje de un enlace de WhatsApp. */
+  function precioDe(k){
+    var g=k.split("|"),l=(CO.cambia[g[0]]||[]).concat(CO.suma[g[0]]||[]),it=CO.items[k],i;
+    for(i=0;i<l.length;i++)if(l[i].n===g[1])it=l[i];
+    return it&&it.v?pesos({v:it.v},EN):pesos(null,EN);
+  }
+  function llena(s){return s.replace(/\{([^}]+)\}/g,function(_,k){return precioDe(k)});}
+  function textos(si){
+    var i,e,els=document.querySelectorAll("[data-cop]");
+    for(i=0;i<els.length;i++){e=els[i];if(e._usd==null)e._usd=e.textContent;e.textContent=si?llena(e.getAttribute("data-cop")):e._usd;}
+    els=document.querySelectorAll("[data-cop-wa]");
+    for(i=0;i<els.length;i++){e=els[i];if(!e._usd)e._usd=e.getAttribute("href");
+      e.setAttribute("href",si?e._usd.split("?")[0]+"?text="+encodeURIComponent(llena(e.getAttribute("data-cop-wa"))):e._usd);}
+    CO.activo=si;document.dispatchEvent(new Event("bashi-pais"));
+  }
   function colombia(si){
+    textos(si);
     var i,els=document.querySelectorAll("[data-co-card],[data-co-li]");
     for(i=0;i<els.length;i++)els[i].remove();
     els=document.querySelectorAll("[data-co]");for(i=0;i<els.length;i++)els[i].hidden=!si;

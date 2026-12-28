@@ -126,17 +126,20 @@
 var P={perf:{n:"Performance",usd:"Desde US$697",inc:["1 locación","Medio día de rodaje","Edición y color con textura de cine","1 corte vertical"]},
 hist:{n:"Performance con historia",usd:"Desde US$1.197",inc:["2 a 3 locaciones","1 día de rodaje","Tratamiento con referencias","3 cortes verticales"]},
 lanz:{n:"Lanzamiento completo",usd:"Desde US$1.997",inc:["Videoclip con concepto","Fotos de prensa y portada","Cortes verticales y teaser","Página de lanzamiento"]}};
+/* Colombia: los pesos de /paquetes/ (desde.js). Lo que no tiene precio vigente sale como "Te lo cotizo". */
+function precio(p){var c=window.BASHI_CO;if(!c||!c.activo)return p.usd;var s=c.pesos(c.items["Videoclips|"+p.n]);return s.charAt(0).toUpperCase()+s.slice(1)}
+document.addEventListener("bashi-pais",function(){calc()});
 function calc(){if(!st.idea||!st.loc||!st.ext.length)return;
 var k="perf",x="";
 if(st.idea==="hist"||st.loc!=="1")k="hist";
 if(st.ext.indexOf("fotos")>-1||st.ext.indexOf("pagina")>-1)k="lanz";
 if(st.loc==="4")x="Más de tres locaciones o más de un día de rodaje se cotiza aparte: el precio sube por cada día.";
 else if(k!=="lanz"&&st.ext.indexOf("teaser")>-1)x="El teaser no viene en este paquete; se puede sumar a la propuesta.";
-var p=P[k];document.getElementById("rn").textContent=p.n;document.getElementById("rp").textContent=p.usd;
+var p=P[k];document.getElementById("rn").textContent=p.n;document.getElementById("rp").textContent=precio(p);
 document.getElementById("ri").innerHTML=p.inc.map(function(t){return"<li>"+t+"</li>"}).join("");
 document.getElementById("rx").textContent=x;document.getElementById("rx").hidden=!x;
 var L={perf:"solo el artista",hist:"el artista y una historia"},C={"1":"una locación","3":"dos o tres locaciones","4":"más de tres locaciones"},E={fotos:"fotos de prensa y portada",teaser:"teaser y cortes verticales",pagina:"página de lanzamiento",nada:"solo el videoclip"};
-var m="Hola BASHI, usé la calculadora de videoclips. Me salió "+p.n+" ("+p.usd.toLowerCase()+"). Idea: "+L[st.idea]+". Lugares: "+C[st.loc]+". Además: "+st.ext.map(function(e){return E[e]}).join(", ")+". ¿Me mandas la propuesta?";
+var m="Hola BASHI, usé la calculadora de videoclips. Me salió "+p.n+" ("+(window.BASHI_CO&&BASHI_CO.activo?precio(p).replace("Desde","desde").replace("Te lo cotizo","por cotizar"):p.usd.toLowerCase())+"). Idea: "+L[st.idea]+". Lugares: "+C[st.loc]+". Además: "+st.ext.map(function(e){return E[e]}).join(", ")+". ¿Me mandas la propuesta?";
 document.getElementById("rw").href="https://wa.me/573245026518?text="+encodeURIComponent(m);
 var r=document.getElementById("res");var was=r.hidden;r.hidden=false;if(was)r.scrollIntoView({behavior:"smooth",block:"nearest"});}
 document.querySelectorAll(".opts[data-g]").forEach(function(g){g.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;var k=g.dataset.g,v=b.dataset.v;
@@ -144,6 +147,7 @@ if(g.dataset.multi){if(v==="nada"){st.ext=["nada"]}else{st.ext=st.ext.filter(fun
 g.querySelectorAll(".opt").forEach(function(o){o.setAttribute("aria-pressed",st.ext.indexOf(o.dataset.v)>-1?"true":"false")})}
 else{st[k]=v;g.querySelectorAll(".opt").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")})}
 if(!st.ext.length)document.getElementById("res").hidden=true;calc()})})})();</script>
+<script src="/assets/desde.js?v=57" defer></script>
 <script src="/assets/t.js?v=40" defer></script>
 <script src="/assets/fx.js?v=40" defer></script>
 </body>
