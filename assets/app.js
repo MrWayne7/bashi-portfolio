@@ -136,6 +136,7 @@ async function applyPricing(){
     const reg = REGIONS[GEO_COUNTRY] || REGIONS["default"] || {mult:1,cur:"usd"};
     PRICE_MULT = (typeof reg.mult==="number") ? reg.mult : 1;
     if(reg.cur && FX[reg.cur]) priceCur = reg.cur;
+    if(GEO_COUNTRY==="CO") priceCur = "cop"; else if(priceCur==="cop") priceCur = "usd";
     if(state.view==="prices" && priceUnlocked) renderPrices();
   }catch(e){ /* sin conexión: precios embebidos, moneda USD */ }
 }
@@ -709,12 +710,18 @@ function renderPrices(){
     const i=document.getElementById("pgInput");if(i)i.focus();
     return;
   }
-  const tabs=CUR_TABS.map(([c,l])=>'<button class="chip'+(priceCur===c?' on':'')+'" onclick="setCur(\''+c+'\')">'+l+'</button>').join("");
-  const groups=PRICING.map(gr=>
+  const CO=priceCur==="cop"&&window.BASHI_CO; /* Colombia: precios fijos en pesos, los mismos de /paquetes/ */
+  const tabs=CUR_TABS.filter(([c])=>(c==="cop")===(priceCur==="cop")).map(([c,l])=>'<button class="chip'+(priceCur===c?' on':'')+'" onclick="setCur(\''+c+'\')">'+l+'</button>').join("");
+  const enPesos=gr=>{
+    const de=it=>({...it,inc:it.li.join(" · "),incEn:(it.liEn||it.li).join(" · "),co:it});
+    if(CO.cambia[gr.g]) return {...gr,items:CO.cambia[gr.g].map(de)};
+    return {...gr,items:(CO.suma[gr.g]||[]).map(de).concat(gr.items.map(it=>({...it,co:CO.items[gr.g+"|"+it.n]||{}})))};
+  };
+  const groups=(CO?PRICING.map(enPesos):PRICING).map(gr=>
     '<div class="pgroup"><h3>'+L(gr.g,gr.gEn)+'</h3><div class="gnote">'+L(gr.note,gr.noteEn)+'</div>'+
     gr.items.map(it=>
-      '<div class="prow'+(it.rec?' rec':'')+'"><div class="pname">'+L(it.n,it.nEn||it.n)+(it.rec?' <span class="recbadge">'+L('★ Recomendado','★ Recommended')+'</span>':'')+((it.per&&it.per.charAt(0)!=="/")?'<span class="pper">'+(lang==="en"?it.per.replace("c/u","ea"):it.per)+'</span>':'')+(it.inc?'<span class="pinc">'+L(it.inc,it.incEn||it.inc)+'</span>':'')+'</div>'+
-      '<div class="pprice">'+(it.from?L('desde ','from '):'')+money(it.usd,priceCur)+(it.plus?'+':'')+((it.per&&it.per.charAt(0)==="/")?'<span class="psuf">'+it.per+'</span>':'')+'</div></div>'
+      '<div class="prow'+(it.rec?' rec':'')+'"><div class="pname">'+L(it.n,it.nEn||it.n)+(it.rec?' <span class="recbadge">'+L('★ Recomendado','★ Recommended')+'</span>':'')+((!it.co&&it.per&&it.per.charAt(0)!=="/")?'<span class="pper">'+(lang==="en"?it.per.replace("c/u","ea"):it.per)+'</span>':'')+(it.inc?'<span class="pinc">'+L(it.inc,it.incEn||it.inc)+'</span>':'')+'</div>'+
+      '<div class="pprice">'+(it.co?CO.pesos(it.co,lang==="en"):(it.from?L('desde ','from '):'')+money(it.usd,priceCur)+(it.plus?'+':'')+((it.per&&it.per.charAt(0)==="/")?'<span class="psuf">'+it.per+'</span>':''))+'</div></div>'
     ).join("")+'</div>'
   ).join("");
   app.innerHTML=
@@ -724,7 +731,7 @@ function renderPrices(){
       groups+
       '<div class="pfoot">'+
         L('<b>Grabación:</b> cámara especializada para contenido orgánico de redes, o cámara de formato cine con iluminación y estabilización para piezas más cinematográficas.<br><b>Incluye:</b> revisiones razonables; material en bruto y música según el proyecto.<br><b>Precios directos</b> (agendándome a mí). También disponible a <b>tarifa de estudio</b>, más accesible, a través de <a href="https://estacion2600.com" target="_blank" rel="noopener" style="color:var(--green)">Estación 2600</a>.','<b>Filming:</b> content-specialized camera for organic social content, or cinema-format camera with lighting and stabilization for more cinematic pieces.<br><b>Includes:</b> reasonable revisions; raw footage and music depending on the project.<br><b>Direct rates</b> (booking me directly). Also available at a more accessible <b>studio rate</b> through <a href="https://estacion2600.com" target="_blank" rel="noopener" style="color:var(--green)">Estación 2600</a>.')+
-        '<span class="rate">'+L('Referencia','Reference')+': 1 USD ≈ '+FX.dop+' RD$ ≈ '+FX.cop.toLocaleString("es-CO")+' COP.</span>'+
+        (CO?'<span class="rate">'+L('Valores en pesos, sin IVA.','Prices in Colombian pesos, before VAT.')+'</span>':'<span class="rate">'+L('Referencia','Reference')+': 1 USD ≈ '+FX.dop+' RD$.</span>')+
       '</div>'+
       '<div class="cta" style="margin-top:22px"><a class="btn" href="https://wa.me/573245026518?text='+encodeURIComponent(L('Hola Bashi, quiero cotizar','Hi Bashi, I\'d like a quote'))+'" target="_blank" rel="noopener">'+L('Cotizar por WhatsApp','Quote via WhatsApp')+'</a></div>'+
     '</section>';
