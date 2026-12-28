@@ -1,0 +1,9 @@
+/* paso entre la pagina general y cada device: el rotulo viaja y la placa entra como en la portada */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-group(rotulo){animation-duration:.6s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:entra .6s cubic-bezier(.7,0,.2,1) both}
+@keyframes entra{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@supports (animation-timeline:view()){@media(min-width:821px){#pn{overflow:clip}#pn img{transform-origin:0 50%;animation:aleja linear both;animation-timeline:view();animation-range:entry 0% cover 52%}@keyframes aleja{from{transform:scale(2.1)}to{transform:none}}}}
+}
