@@ -69,7 +69,7 @@ perilla('obsdiv','OBSERVE',560,6,88,0,1,v=>OBT[OBS.indexOf(v)],{pasos:OBS,dentro
 [['cloud','CLOUD'],['climb','CLIMB'],['dissolve','DISSOLVE'],['tunnel','TUNNEL']].forEach(([k,n],i)=>{const[x,y,d]=UQCaras.MAC[i];perilla(k,n,x,y-d/2,d,0,1,pct)});
 [['color','COLOR',0,1,pct,{}],['ataque','ATTACK',1,2000,ms,{curva:3}],['soltar','RELEASE',20,6000,ms,{curva:3}],['space','SPACE',0,1,pct,{}],['vol','VOLUME',0,1,pct,{}]].forEach(([k,n,a,b,f,o],i)=>{const[x,y,d]=UQCaras.CHI[i];perilla(k,n,x,y-d/2,d,a,b,f,o)});
 const OPS=[];const OL=[];function opciones(k,tit,x,y,l){OL.push({k,tit,y,l});C(tit,x,y);const g=[];l.forEach(([v,t,dx])=>{const b=document.createElement('button');b.className='op';b.textContent=t;b.setAttribute('role','radio');b.style.cssText=`left:${x-5+dx}px;top:${y+13}px`;b.onclick=()=>{pon(k,v);pinta()};caja.append(b);g.push([b,v])});OPS.push(()=>g.forEach(([b,v])=>b.setAttribute('aria-checked',P[k]===v)))}
-opciones('retb','HOME AGAIN EVERY',15,86,[[.5,'1/2 bar',0],[1,'1 bar',48],[2,'2 bars',87],[4,'4 bars',132]]);
+opciones('retb','HOME AGAIN EVERY',15,86,[[.5,'1/2 bar',0],[1,'1 bar',48],[2,'2 bars',87],[4,'4 compases',132]]);
 opciones('mood','ONE NOTE OPENS TO',15,48,[[-1,'In key',0],[0,'Minor',42],[1,'Major',82],[2,'Open',122],[4,'Octaves',159]]);
 const bp=(t,x,w,d,et)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',et);b.style.cssText=`left:${x}px;top:138px;width:${w}px;height:24px;font-size:15px;text-align:center`;b.onclick=()=>carga((pre+d+PRE.length)%PRE.length);caja.append(b)};bp('‹',8,20,-1,'Preset anterior');bp('›',128,20,1,'Preset siguiente');const np=C('',28,145,100);np.style.fontSize='11.5px';
 function pinta(){KN.forEach(k=>k.pinta());OPS.forEach(f=>f());np.textContent=PRE[pre][0]}
