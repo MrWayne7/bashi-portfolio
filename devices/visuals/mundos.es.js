@@ -1,4 +1,4 @@
-// Seis mundos. Un solo pase de fragmento cada uno, para poder llevarlos a jit.gl.slab.
+// Once mundos. Un solo pase de fragmento cada uno, para poder llevarlos a jit.gl.slab.
 const COMUN=`#version 300 es
 precision highp float;out vec4 o;
 uniform vec2 R,O;uniform float T,Q,K,B,M,H,E,U,D,W,Y,head;uniform vec4 S,V;uniform vec3 C[5];uniform vec3 G[6];uniform sampler2D N,F;
@@ -85,3 +85,77 @@ vec2 t=vec2(.035+q.x*.93,.5+(q.y-.5)*BB*2.06);t.y=1.-t.y;float d=texture(N,t).r;
 float inv=mix(pk0,pk,step(al,z*1.001));vec3 bg=mix(pal(0),pal(1),inv),fg=mix(pal(1),pal(0),inv);float acc=step(.86,h1(vec2(i,floor(Y)+S.z*70.)));if(acc>.5&&inv<.5){bg=pal(2);fg=pal(0);}
 vec3 c=mix(bg,fg,ink);o=vec4(c,1);}`}
 ];
+MUNDOS.push(
+{id:'flip',n:'Flip',d:'Un tablero de discos como los letreros de los buses viejos. Cada golpe voltea una ola de discos y tu nombre queda escrito en ellos.',
+p:[['14151a','f2ef2e','23252d','ff4a26','f7f4e8'],['0d2b2a','ffe9d0','143a38','ff6b4a','ffffff'],['2a0f1d','ff9fc4','3a1629','ffd23f','fff1f6'],['101c3d','ffffff','182850','ff5a2b','cfe0ff'],['e8e2d4','d8241c','d6cfbf','1a1a1a','ffffff']],
+s:`float pt(vec2 c,float k){float t=k*3.7;float a=ns(c*vec2(.085,.12)+vec2(t,S.x*40.)),b=ns(c*.05+vec2(S.y*30.,-t));return step(.60-.05*S.z,a*.6+b*.4);}
+void main(){vec2 p=(gl_FragCoord.xy-O-.5*R)/R.y;float n=R.x>R.y?50.:104.;vec2 g=p*n,c=floor(g),f=fract(g)-.5;vec2 w=(c+.5)/n;
+float d=nd(w);bool in_=d<.002;float k=floor(Y*2.),tr=fract(Y*2.);
+float s0=pt(c,k),s1=pt(c,k+1.);vec2 oi=vec2(h1(vec2(k,3.))-.5,h1(vec2(k,8.))-.5)*vec2(R.x/R.y,1.);float del=length(w-oi)*.42+h1(c)*.10;float z=smoothstep(0.,1.,clamp(tr*4.-del*3.,0.,1.));
+float cz=smoothstep(1.3,2.4,V.z);float near_=step(d,(.055+.03*S.w)*mix(1.,.35,cz));
+if(in_){s0=s1=1.;}else if(near_>.5){s0=s1=0.;}
+float an=mix(s0,s1,z)*3.14159;float bd=abs(c.x)/(n*.5*R.x/R.y);float v=hi(bd*46.+2.,floor(abs(c.y)*.5));an+=(s1<.5?1.:-1.)*(v*v*(in_?.35:1.35)+U*.9*h1(c+floor(T*9.))+D*1.2*h1(c+4.));
+vec2 ax=normalize(vec2(1.,S.w>.5?.0:1.));vec2 q=vec2(dot(f,ax),dot(f,vec2(-ax.y,ax.x)));float cs=cos(an),face=cs<0.?1.:0.;float r=length(vec2(q.x,q.y/max(abs(cs),.08)));
+vec3 on=in_?pal(1):(h1(c*.37+floor(S.x*50.))>.82?pal(4):pal(3));vec3 off=pal(2)*1.18;vec3 col=mix(off,on,face);float li=.72+.28*abs(cs)+.22*sin(an)*q.y*2.;
+float e=1.4*n/R.y;vec3 bg=pal(0);bg*=.86+.14*smoothstep(.5,.36,max(abs(f.x),abs(f.y)));float hole=smoothstep(.47+e,.47-e,length(f));bg*=1.-.42*hole;
+bg*=1.-.35*smoothstep(.5,.2,length(f-vec2(.05,-.09)))*face;col*=li;col+=.10*smoothstep(.42,.36,r)*smoothstep(.30,.36,r)*face;
+o=vec4(mix(bg,col,smoothstep(.43+e,.43-e,r)),1);}`},
+{id:'groove',n:'Groove',d:'Un vinilo de color visto de cerca. Lo que suena queda grabado en los surcos y la luz los recorre alrededor de tu nombre.',
+p:[['d8321f','ffb59a','4a0a06','fff3e2','ff7a4d'],['1746d1','a9c8ff','061442','f6f3ea','4f86ff'],['17171b','c9c6bd','050507','ff5a1f','55545a'],['e9a400','fff0b5','4e2c00','2a0f00','ffc93a'],['6a2bd9','e3c2ff','190545','fff6d6','9a5cff']],
+s:`void main(){vec2 p=(gl_FragCoord.xy-O-.5*R)/R.y;vec2 ce=vec2((S.x-.5)*1.1,(S.y>.5?1.:-1.)*(.30+.22*S.z));vec2 v=p-ce;float r=length(v),a=atan(v.y,v.x);
+float den=96.;float rr=r*den;float ri=floor(rr),rf=fract(rr)-.5;float age=mod(ri*1.,128.);float an=a+Q*.10;float bn=abs(fract(an/6.2832*3.+ri*.004)*2.-1.);
+float m=hi(bn*50.+2.,age);float m2=hi(bn*50.+2.,age+1.);float am=mix(m,m2,rf+.5);
+float d=nd(p);float cz=smoothstep(1.2,2.2,V.z);float push=exp(-max(d,0.)*16.);
+float sl=sin((rr+am*1.6*sin(an*70.)*.35)*6.2832);
+float la=Q*.05+S.w*6.28;float w=0.;for(int i=0;i<3;i++){float c=cos(a-la-float(i)*2.0944*(.8+.3*S.x));w+=pow(max(c*c,0.),(26.-float(i)*6.)/(1.+am*7.+K*.7))*(i==0?1.:.55);}
+float track=smoothstep(.10,.02,abs(fract(r*3.1+S.z)-.5));
+vec3 c=mix(pal(2),pal(0),.50+.26*sl*(1.-track)+.20*w);c=mix(c,pal(4),am*.75*(1.-track));c+=(pal(1)-c)*clamp(w*(.85+.38*sl+.6*am)*(1.-.5*track),0.,.96);
+c*=1.-.30*exp(-r*2.2);c*=1.-.35*smoothstep(.05,.0,d)*(1.-cz)*step(.35,dot(pal(3),vec3(.33)));
+c+=pal(1)*.22*D*exp(-abs(r-(1.-D)*1.8)*9.);c=mix(c,pal(2),U*.35*(.5+.5*sin(r*40.-Q*5.)));
+float e=1.4/R.y;vec3 nm=pal(3);nm*=1.-.05*ns(gl_FragCoord.xy*.6);if(d<0.)nm=mix(nm,mix(nm,pal(0),.75*step(.5,fract(-d*(7.+S.y*5.)-Q*.12))),cz);
+float sh=smoothstep(.022,-.004,nd(p+vec2(-.007,.010)));c=mix(c,c*mix(.35,1.,step(dot(pal(3),vec3(.33)),.35)),sh);o=vec4(mix(c,nm,smoothstep(e,-e,d)),1);}`},
+{id:'oil',n:'Oil',d:'Aceite y tinta sobre un retroproyector, como en los conciertos de los sesenta. Tu nombre es la única mancha que no se mezcla.',
+p:[['ffb000','e4002b','3d0066','fff4d6','ff5f8f'],['00a7a0','ffd400','0b2a6b','fffbe6','ff4f2e'],['ff4fa0','ffcf3f','5a0f8a','fff5ec','2fb7ff'],['f24a00','7a003c','1a0a2e','fff0d8','ffc400'],['8fd400','0047c2','00184a','fbffe8','ff3d6e']],
+s:`float f2(vec2 p){return ns(p)*.64+ns(p*2.1+7.)*.36;}
+vec2 wp(vec2 p,float t){vec2 q=vec2(f2(p*1.6+S.xy*20.+vec2(t*.21,-t*.13)),f2(p*1.6+S.zw*20.+vec2(-t*.17,t*.19)))-.5;return p+q*(.95+.5*S.x);}
+float fl(vec2 p,float t){vec2 q=wp(p,t);return fb(q*2.3+wp(q,t*.6)*1.4+S.yz*11.);}
+float bub(vec2 p,float n,float t,out vec2 dr){vec2 g=p*n,c=floor(g);float m=9.;dr=vec2(0.);for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 k=c+vec2(i,j);float h=h1(k+S.x*31.);if(h<.45)continue;vec2 u=g-k-.5-.32*vec2(sin(t*.7+h*40.),cos(t*.6+h*70.));float r=(.10+.30*fract(h*17.))*(1.+K*.22+B*.12);float e=length(u)-r;if(e<m){m=e;dr=u/r;}}return m/n;}
+void main(){vec2 p=(gl_FragCoord.xy-O-.5*R)/R.y;float t=Q*.55;float d=nd(p);float cz=smoothstep(1.2,2.2,V.z);
+vec2 pp=p;for(int i=0;i<6;i++){float a=T-G[i].z;if(a<2.5){vec2 v=p-G[i].xy;float r=length(v);pp-=v/(r+.05)*.045*exp(-pow((r-a*.55)*7.,2.))*exp(-a*1.4);}}
+vec2 dr;float b=bub(pp+.10*(vec2(ns(p*3.+t*.3),ns(p*3.-t*.3))-.5),3.2+S.w*2.,t,dr);bool ib=b<0.;if(ib)pp-=dr*.05;
+float near_=exp(-max(d,0.)*9.);float f0=fl(pp,t);float rel=-(dFdx(f0)*.012+dFdy(f0)*.016)*R.y;float f=f0+near_*.10-.02*K+U*.10*sin(length(p)*22.-Q*3.);
+float x=f*7.+S.z*3.+Q*.05;float i0=floor(x),fr=fract(x);int k0=int(mod(i0,4.)),k1=int(mod(i0+1.,4.));k0=k0==3?4:k0;k1=k1==3?4:k1;
+float e=fwidth(x)*1.2;vec3 c=mix(pal(k0),pal(k1),smoothstep(1.-e-.02,1.,fr));
+c*=1.+.22*(1.-fr)-.10;c=mix(c,pal(2)*.6,.75*smoothstep(.16,.0,fr)*.8);c+=.16*smoothstep(.80,.93,fr)*smoothstep(1.,.95,fr);
+c+=clamp(rel*4.,-.22,.30);if(ib){c=mix(c,pal(int(mod(i0+2.,3.))),.55);c+=.25*smoothstep(.35,.0,length(dr-vec2(-.35,.4)));}c*=1.-.55*smoothstep(.010,.0,abs(b));
+c*=1.12-.55*dot(p,p)*.6;c=mix(c,c*1.25,B*.3);
+float w=(fb(p*7.+t*.3)-.5)*(.006+.05*U*U);float dn=d+w;float a=1.5/R.y;c*=1.-.45*smoothstep(.045,.0,dn)*step(0.,dn);
+vec3 nm=pal(3);nm*=1.-.22*smoothstep(-.016,.0,dn);if(cz>0.&&d<0.){float y=fl(p*1.5+3.,t)*6.+d*5.;float yf=fract(y);nm=mix(nm,mix(pal(3),pal(int(mod(floor(y),3.))==2?4:int(mod(floor(y),2.))),smoothstep(.0,.05,yf)*step(.45,yf)),cz);}
+o=vec4(mix(c,nm,smoothstep(a,-a,dn)),1);}`},
+{id:'trail',n:'Trail',d:'Tu nombre deja una estela gruesa que se pierde hacia el fondo. El bajo la dobla y cada golpe le manda una onda.',
+p:[['2b1055','ffd23f','ff7a2f','ef2d56','fff6e5'],['f7ead6','0d3b66','1d7a8c','ee964b','f95738'],['0f3d2e','f6f1d5','f2b705','e4572e','ffffff'],['f03a47','fff3e0','ffb3a7','8f0d2f','fff3e0'],['1038d6','ffffff','ff9ecb','ffde3b','ffffff']],
+s:`vec2 of(float x,float sg,vec2 A){float w=S.y>.5?1.:-1.;float an=w*x*(1.1+1.5*S.z)+sin(x*3.4-Q*.45)*(.30+.55*B)*x;float c=cos(an),b=sin(an);vec2 di=mat2(c,-b,b,c)*A*sg;
+float on=0.;for(int i=0;i<6;i++){float a=T-G[i].z;if(a<2.)on+=exp(-pow((x-a*1.5)*9.,2.))*exp(-a*1.2);}return di*x*(1.+.35*D)+vec2(-di.y,di.x)*on*.055*smoothstep(0.,.2,x);}
+void main(){vec2 p=(gl_FragCoord.xy-O-.5*R)/R.y;float cz=smoothstep(1.2,2.2,V.z);float e=1.5/R.y;
+float dir=.9+S.x*1.4;vec2 A=vec2(cos(dir),sin(dir));float mx=1.25-.55*U;vec3 c=pal(0);float best=9.;
+for(int k=0;k<2;k++){float sg=k==0?1.:-1.;float x=.004;for(int i=0;i<72;i++){float sc=1.+x*(.55+.6*S.w);float d=nd((p-of(x,sg,A))*sc)/sc;if(d<.0012){if(x<best)best=x;break;}x+=max(d*.62,.0022);if(x>mx||x>best)break;}}
+if(best<8.){float bn=best*(9.+S.w*5.)-Q*.35;float f=fract(bn);int j=int(mod(floor(bn),3.));c=pal(1+j);float v=hi(6.+mod(floor(bn),5.)*8.,floor(best*30.));c*=.86+.22*v+.10*smoothstep(.0,.9,f);c=mix(c,pal(0)*(1.06-.16*length(p)),smoothstep(.25,.93,best/mx));}
+else{float g=length(p);c*=1.06-.16*g;}
+float d0=nd(p);c*=1.-.45*smoothstep(.030,.0,d0)*(best<8.?1.:.4);vec3 nm=pal(4);if(cz>0.&&d0<0.){float y=-d0*(9.+S.y*6.)-Q*.25;int j=int(mod(floor(y),3.));nm=mix(nm,pal(1+j),cz*step(.5,fract(y)));}
+o=vec4(mix(c,nm,smoothstep(e,-e,d0)),1);}`},
+{id:'press',n:'Press',d:'Un afiche impreso con tres tintas de puntos gruesos. Las tintas se corren con cada golpe y encajan en el drop.',
+p:[['f4ecd8','ff3f2e','0a4bd6','ffc400','15130f'],['ffe3ea','ff2f7d','00877a','ffb000','2a0a2e'],['e7f0e2','ff6a13','0e6b3a','f7d038','10231a'],['efeae0','e0182d','111111','b9b4a8','111111'],['fff1b8','ff4b6e','2a3fff','19c2a0','1a1140']],
+s:`float dots(vec2 p,float an,float n,float v){float a=cos(an),b=sin(an);vec2 g=mat2(a,b,-b,a)*p*n;vec2 f=fract(g)-.5;float r=length(f);float e=1.3*n/R.y;
+float rr=sqrt(clamp(v,0.,1.))*.76;return smoothstep(rr+e,rr-e,r)*step(.004,v);}
+void main(){vec2 p=(gl_FragCoord.xy-O-.5*R)/R.y;float cz=smoothstep(1.2,2.2,V.z);float n=R.y<700.?46.:58.;
+float k=floor(Y),z=smoothstep(0.,.6,fract(Y));float mis=.010+.020*K+.05*U-.010*D;float a0=S.x*6.28+Q*.05;vec2 m1=vec2(cos(a0),sin(a0))*mis,m2=vec2(cos(a0+2.2),sin(a0+2.2))*mis;
+vec2 cA=vec2(h1(vec2(k,S.y*9.))-.5,h1(vec2(k,S.z*7.))-.5)*vec2(1.3,.5),cB=vec2(h1(vec2(k+1.,S.y*9.))-.5,h1(vec2(k+1.,S.z*7.))-.5)*vec2(1.3,.5);vec2 su=mix(cA,cB,z);
+float r=length(p+m1-su);float R0=.34+.05*B+.10*S.w+.25*D;float v1=smoothstep(R0+.02,R0-.02,r)*(.45+.55*smoothstep(-.4,.4,(p.y-su.y)/R0*.6+.1))+.42*exp(-max(r-R0,0.)*5.);
+float an=S.w*3.14+.4;vec2 w=mat2(cos(an),sin(an),-sin(an),cos(an))*(p+m2);float wv=w.y*(3.+floor(S.x*4.))+.35*sin(w.x*5.+Q*.6);float bn=abs(fract(wv*.5)*2.-1.);float v2=smoothstep(.42,.78,bn+.35*hi(abs(w.x)*40.+4.,floor(abs(w.y)*30.))-.10)*(.35+.65*smoothstep(-.7,.7,w.x));
+float v3=clamp(.85-length(p-m1+su*.8)*1.1,0.,.8)+.12;
+float d=nd(p);float fr=smoothstep(.0,.03,d);
+vec3 c=pal(0);c*=mix(vec3(1),pal(3),dots(p+m2*.5,.26,n*.85,v3*fr));c*=mix(vec3(1),pal(1),dots(p+m1,1.31,n,v1*mix(1.,fr,.85)));c*=mix(vec3(1),pal(2)*1.12+.06,dots(p+m2,.79,n,v2*fr*.9));
+float dt=nd(p+m1*.9);float e=1.3/R.y;c=mix(c,c*mix(vec3(1),pal(1),.95),smoothstep(e,-e,dt)*(1.-cz));
+float ink=smoothstep(e,-e,d);vec3 nm=pal(4);if(cz>0.&&d<0.){float t=dots(p,.55,n*.7,clamp(.15+.85*smoothstep(-.02,-.30,d)+.3*sin(d*40.+Q*.5),0.,1.));nm=mix(nm,mix(pal(4),pal(0),t),cz);}
+c=mix(c,nm,ink);c*=.97+.045*ns(gl_FragCoord.xy*.45);o=vec4(c,1);}`}
+);
