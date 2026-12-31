@@ -35,7 +35,10 @@ const pi = Math.PI, twopi = 2 * Math.PI;
 const crearMotor = function create(samplerate, buffers) {
 buffers = buffers || {};
 function make_dcblock() { let x1 = 0, y1 = 0; return function(x) { const y = x - x1 + 0.9997 * y1; x1 = x; y1 = y; return y; }; }
-const __P = {head: -1, bpm: 120, barn: 0, obsdiv: 0, cloud: 0.8, climb: 0.35, dissolve: 0.25, tunnel: 0.4, retb: 1, mood: 0, color: 0.5, ataque: 20, soltar: 400, space: 0.3, vol: 0.7, bend: 0, sost: 0};
+const __P = {head: -1, bpm: 120, barn: 0, obsdiv: 0, cloud: 0.8, climb: 0.35, dissolve: 0.25, tunnel: 0.4, retb: 1, mood: 0, color: 0.5, ataque: 20, soltar: 400, space: 0.3, vol: 0.7, bend: 0, sost: 0, entangle: 0, entamt: 0, entmode: 0, interfere: 0, uncert: 0.5, keep: 0, timbre: 0, timbamt: 0.6, tunesc: 0, decohere: 0};
+let musT = 0;
+let orbf = 0;
+let fdrift = 0;
 let arr = 0;
 let cabo = -1;
 let serie = 0;
@@ -71,6 +74,8 @@ let rcl = 0;
 let rcr = 0;
 let ulx = 0;
 let urx = 0;
+let mdue = -1;
+let capN = 0;
 const cola = buffers["uq_ev"] || new Float64Array(10);
 const razon = buffers["uq_ratio"] || new Float64Array(10);
 const vista = buffers["uq_vis"] || new Float64Array(10);
@@ -114,15 +119,40 @@ const lib2 = new Float64Array(64);
 const cel = new Float64Array(8);
 const sel = new Float64Array(8);
 const env2 = new Float64Array(8);
+const vdet = new Float64Array(8);
+const pbuf = new Float64Array(8);
 const da = new Delay(6000);
 const db = new Delay(6000);
 const dc = new Delay(6000);
 const dd = new Delay(6000);
+const caps = buffers["uq_cap"] || new Float64Array(10);
+const vlce = new Float64Array(8);
+const vesc = new Float64Array(8);
 function tick(in1, in2, in3, in4) {
 in1 = in1 || 0; in2 = in2 || 0;
-const {head, bpm, barn, obsdiv, cloud, climb, dissolve, tunnel, retb, mood, color, ataque, soltar, space, vol, bend, sost} = __P;
-let acu = 0, arg = 0, best = 0, bet = 0, bri = 0, bval = 0, c2 = 0, cam = 0, cc = 0, cim = 0, clz = 0, cmp = 0, corre = 0, cr = 0, ct = 0, cv = 0, decq = 0, dq = 0, dts = 0, edd = 0, ei = 0, ein = 0, elig = 0, er = 0, eti = 0, falta = 0, fb = 0, fbk = 0, fff = 0, fila = 0, fr = 0, fuera = 0, ga = 0, gob = 0, gv = 0, h1 = 0, hh = 0, i0 = 0, ix = 0, iz = 0, j = 0, jj = 0, junta = 0, k = 0, kk = 0, lam = 0, lib = 0, m = 0, mide = 0, mm = 0, mov = 0, n = 0, nrm = 0, nueva = 0, nvel = 0, ob = 0, ob2 = 0, oim = 0, ore = 0, pesa = 0, pk = 0, pos = 0, prob = 0, qq = 0, qt = 0, retf = 0, s2 = 0, sage = 0, sf = 0, sl = 0, sn = 0, socio = 0, sr = 0, ss = 0, suma = 0, sv = 0, tira = 0, tl = 0, tret = 0, tt = 0, uu = 0, v = 0, val = 0, viv = 0, vl = 0, vr = 0, ww = 0, yy = 0, za = 0, zb = 0, zc = 0, zd = 0, zz = 0;
+const {head, bpm, barn, obsdiv, cloud, climb, dissolve, tunnel, retb, mood, color, ataque, soltar, space, vol, bend, sost, entangle, entamt, entmode, interfere, uncert, keep, timbre, timbamt, tunesc, decohere} = __P;
+let acu = 0, arg = 0, bd = 0, best = 0, bestj = 0, bet = 0, bri = 0, bval = 0, c2 = 0, cam = 0, cc = 0, centsAmt = 0, cim = 0, cloe = 0, clz = 0, cmp = 0, corr = 0, corre = 0, cr = 0, cslot = 0, ct = 0, cv = 0, dd2 = 0, ddf = 0, decq = 0, dq = 0, dts = 0, edS = 0, edd = 0, ei = 0, ein = 0, elig = 0, emitir = 0, er = 0, escf = 0, eslot = 0, eti = 0, falta = 0, fb = 0, fbk = 0, fff = 0, fila = 0, fr = 0, fuera = 0, ga = 0, gob = 0, gv = 0, h1 = 0, hh = 0, hsh = 0, i0 = 0, ix = 0, iz = 0, j = 0, jit = 0, jj = 0, junta = 0, k = 0, kk = 0, lam = 0, lib = 0, m = 0, mide = 0, mm = 0, mov = 0, n = 0, nrm = 0, nueva = 0, nvel = 0, ob = 0, ob2 = 0, oim = 0, ore = 0, pesa = 0, pk = 0, pn = 0, pos = 0, prob = 0, psel = 0, psrc = 0, qlce = 0, qq = 0, qsue = 0, qt = 0, retf = 0, s2 = 0, sage = 0, sf = 0, sl = 0, sn = 0, socio = 0, sr = 0, srat = 0, ss = 0, suav = 0, suma = 0, sv = 0, tamt = 0, tgt = 0, th = 0, tira = 0, tl = 0, tmk = 0, tmul = 0, total = 0, tret = 0, tsel = 0, tt = 0, uu = 0, v = 0, val = 0, viv = 0, vl = 0, vr = 0, ww = 0, yy = 0, za = 0, zb = 0, zc = 0, zd = 0, zz = 0;
 let out1 = 0, out2 = 0, out3 = 0, out4 = 0, out5 = 0, out6 = 0, out7 = 0, out8 = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -269,6 +299,9 @@ qt = mov ? 0 : min(quieto + 1, 1000000);
 quieto = qt;
 phz = in1;
 corre = (qt < 0.05 * sr) ? 1 : 0;
+musT = (corre > 0.5) ? musT + bpm / 60 / sr : musT;
+orbf = wrap(orbf + 0.22 / sr, 0, 1);
+fdrift = wrap(fdrift + 0.07 / sr, 0, 1);
 lib = libre + bpm / 240 / sr;
 lib = (lib >= 4) ? lib - 4 : lib;
 
@@ -303,14 +336,30 @@ if (nueva >= 0 && nact < 0.5) {
 }
 libre = lib;
 pos = corre ? in1 + cmp : lib;
+poke(caps, musT, 1541); poke(caps, in1, 1542); poke(caps, corre, 1543);
 retf = wrap(pos / retb, 0, 1);
 mide = 0;
+jit = 0;
 if (obsdiv > 0) {
 	ob = floor(pos * obsdiv + 0.0001);
 	if (ob != obz) {
-		mide = 1;
+		
+		jit = max(0, (uncert - 0.5) * 2) * 0.060 * sr;
+		if (jit < 1) {
+			mide = 1;
+		} else {
+			mdue = floor((noise() * 0.5 + 0.5) * jit);
+		}
 	}
 	obz = ob;
+}
+if (mdue >= 0) {
+	if (mdue < 0.5) {
+		mide = 1;
+		mdue = -1;
+	} else {
+		mdue = mdue - 1;
+	}
 }
 tret = retb * 240 / max(20, bpm);
 
@@ -319,6 +368,14 @@ if (fuera >= 0) {
 	for (v = 0; v < 6; v = v + 1) {
 		if (peek(vnot, v) == fuera && peek(vsue, v) < 0.5) {
 			poke(vsue, 1, v);
+			if (corre > 0.5) {
+					cslot = wrap(capN, 0, 256) * 6;
+					poke(caps, musT, cslot);
+					poke(caps, v, cslot + 1);
+					poke(caps, 1, cslot + 2);
+					capN = capN + 1;
+					poke(caps, capN, 1540);
+			}
 		}
 	}
 }
@@ -371,12 +428,13 @@ if (nueva >= 0) {
 	}
 	poke(vest, 1, best);
 	poke(vsue, 0, best);
+	poke(vesc, 1, best);
 	poke(vvel, 0.35 + 0.65 * nvel / 127, best);
 	poke(vfre, 440 * pow(2, (nueva - 69) / 12), best);
 	poke(vage, serie, best);
 	poke(vedad, 0, best);
 	
-	fila = (fila >= 0) ? fila : ((mood < -0.5) ? peek(razon, 72 + wrap(nueva, 0, 12), 0) : mood);
+	fila = (fila >= 0) ? fila : ((mood < -0.5) ? peek(razon, 112 + wrap(nueva, 0, 12), 0) : mood);
 	poke(vmoo, (junta > 0.5) ? 5 : fila, best);
 	poke(vhit, 1, best);
 	poke(vdes, 0, best);
@@ -398,6 +456,11 @@ ct = ctl + 1;
 ct = (ct > 63) ? 0 : ct;
 ctl = ct;
 clo = clo + (cloud - clo) * 0.0004;
+cloe = clo;
+if (decohere > 0.0001) {
+	ddf = decohere * clamp((nact - 1) / 5, 0, 1) * 0.85;
+	cloe = clo * (1 - ddf);
+}
 dlo = dlo + (dissolve - dlo) * 0.0004;
 colz = colz + (color - colz) * 0.0006;
 volz = volz + (vol - volz) * 0.0006;
@@ -422,20 +485,85 @@ edd = 0;
 ob2 = 0;
 fff = 0;
 pesa = 0;
+escf = 1;
+hsh = 0;
+ddf = 0;
+centsAmt = max(0, (0.5 - uncert) * 2) * 35;
 if (mide > 0.5) {
+	psrc = 0 - 1;
+	psel = 0;
 	for (v = 0; v < 6; v = v + 1) {
-		if (peek(vest, v) > 0.5 && peek(vedad, v) > 0.03 * sr) {
-			tira = (noise() * 0.5 + 0.5) * 0.99999;
-			elig = 7;
-			suma = 0;
-			for (n = 0; n < 8; n = n + 1) {
-				ix = v * 8 + n;
-				prob = peek(qr, ix) * peek(qr, ix) + peek(qi, ix) * peek(qi, ix);
-				if (tira >= suma && tira < suma + prob) {
-					elig = n;
+		qsue = peek(vsue, v);
+		if (peek(vest, v) > 0.5 && peek(vedad, v) > 0.03 * sr && (qsue < 0.5 || sost > 0.5 || keep > 0.5)) {
+			corr = 0 - 1;
+			
+			if (entangle > 0.5 && psrc >= 0 && (noise() * 0.5 + 0.5) < entamt) {
+				srat = peek(razon, peek(vmoo, psrc) * 8 + psel, 0);
+				if (entmode < 0.5) {
+					corr = psel;
+				} else if (entmode < 1.5) {
+					corr = 7 - psel;
+				} else {
+					tgt = (entmode < 2.5) ? srat * 1.5 : srat * 2;
+					bestj = 0;
+					bd = 1000000;
+					for (n = 0; n < 8; n = n + 1) {
+						dd2 = abs(peek(razon, peek(vmoo, v) * 8 + n, 0) - tgt);
+						if (dd2 < bd) {
+							bd = dd2;
+							bestj = n;
+						}
+					}
+					corr = bestj;
 				}
-				suma = suma + prob;
 			}
+			if (corr >= 0) {
+				elig = corr;
+				psrc = 0 - 1;
+			} else {
+				
+				if (interfere > 0.0001) {
+					total = 0;
+					for (n = 0; n < 8; n = n + 1) {
+						ix = v * 8 + n;
+						th = twopi * n * 0.25;
+						pn = (peek(qr, ix) * peek(qr, ix) + peek(qi, ix) * peek(qi, ix)) * (1 + interfere * interfere + 2 * interfere * cos(th));
+						poke(pbuf, pn, n);
+						total = total + pn;
+					}
+					tira = (noise() * 0.5 + 0.5) * 0.99999 * total;
+					elig = 7;
+					suma = 0;
+					for (n = 0; n < 8; n = n + 1) {
+						if (tira >= suma && tira < suma + peek(pbuf, n)) {
+							elig = n;
+						}
+						suma = suma + peek(pbuf, n);
+					}
+				} else {
+					tira = (noise() * 0.5 + 0.5) * 0.99999;
+					elig = 7;
+					suma = 0;
+					for (n = 0; n < 8; n = n + 1) {
+						ix = v * 8 + n;
+						prob = peek(qr, ix) * peek(qr, ix) + peek(qi, ix) * peek(qi, ix);
+						if (tira >= suma && tira < suma + prob) {
+							elig = n;
+						}
+						suma = suma + prob;
+					}
+				}
+				psrc = v;
+				psel = elig;
+			}
+			escf = 1;
+			if (tunesc > 0.0001) {
+				hsh = wrap(sin(musT * 12.9898 + v * 7.233 + elig * 3.17 + serie * 0.113) * 43758.5453, 0, 1);
+				if (hsh < tunesc) {
+					escf = (hsh < tunesc * 0.5) ? 1.0594631 : 0.9438743;
+				}
+			}
+			poke(vesc, escf, v);
 			for (n = 0; n < 8; n = n + 1) {
 				poke(qr, (n == elig) ? 1 : 0, v * 8 + n);
 				poke(qi, 0, v * 8 + n);
@@ -443,6 +571,27 @@ if (mide > 0.5) {
 			poke(vhit, 1, v);
 			poke(vdes, 0, v);
 			poke(vcli, 0, v);
+			
+			if (centsAmt > 0) {
+				poke(vdet, noise() * centsAmt, v);
+			}
+				
+				if (corre > 0.5) {
+					qlce = peek(vlce, v);
+					emitir = (obsdiv > 64) ? (((elig + 1) != qlce) ? 1 : 0) : 1;
+					if (emitir > 0.5) {
+						eslot = wrap(capN, 0, 256) * 6;
+						poke(caps, musT, eslot);
+						poke(caps, v, eslot + 1);
+						poke(caps, 0, eslot + 2);
+						poke(caps, peek(vnot, v), eslot + 3);
+						poke(caps, peek(razon, peek(vmoo, v) * 8 + elig, 0) * peek(vesc, v), eslot + 4);
+						poke(caps, peek(vvel, v), eslot + 5);
+						capN = capN + 1;
+						poke(caps, capN, 1540);
+						poke(vlce, elig + 1, v);
+					}
+				}
 		}
 	}
 }
@@ -456,8 +605,8 @@ if (wrap(ct, 0, 8) == 0 && ct < 48) {
 		}
 		
 		lam = peek(vlam, v) * dts;
-		sf = sin(clo * pi * 0.5);
-		fb = cos(clo * pi * 0.5);
+		sf = sin(cloe * pi * 0.5);
+		fb = cos(cloe * pi * 0.5);
 		for (n = 0; n < 8; n = n + 1) {
 			ix = v * 8 + n;
 			jj = (n > 0) ? sqrt(n * (8 - n)) * 0.5 * peek(qi, ix - 1) : 0;
@@ -516,7 +665,7 @@ if (wrap(ct, 0, 8) == 0 && ct < 48) {
 		poke(vtw, peek(vtw, v) + (peek(vtwt, v) - peek(vtw, v)) * 0.12, v);
 		
 		uu = peek(venv, v);
-		if (peek(vsue, v) > 0.5 && sost < 0.5) {
+		if (peek(vsue, v) > 0.5 && sost < 0.5 && keep < 0.5) {
 			uu = uu * exp(0 - dts / max(0.004, soltar * 0.00035));
 		} else {
 			uu = min(1, uu + dts / max(0.002, ataque * 0.001));
@@ -530,19 +679,32 @@ if (wrap(ct, 0, 8) == 0 && ct < 48) {
 			poke(vest, 0, v);
 			poke(vista, 0, v * 24 + 23, 0);
 		}
-		fff = peek(vfre, v) * pow(2, bend / 12);
+		poke(vdet, peek(vdet, v) * exp(0 - dts / 0.05), v);
+		fff = peek(vfre, v) * pow(2, bend / 12) * pow(2, peek(vdet, v) / 1200) * peek(vesc, v);
 		poke(vpas, fff / sr, v);
 		eti = peek(vmoo, v) * 8;
+		edS = edd / sr;
+		tsel = timbre; tamt = timbamt; tmk = (tsel < 0.5) ? 1 : (tsel < 1.5) ? 1.0 : (tsel < 2.5) ? 0.71 : 1.5;
+		suav = (tsel > 1.5 && tsel < 2.5) ? 64 + tamt * 160 : 64;
 		for (n = 0; n < 8; n = n + 1) {
 			ix = v * 8 + n;
 			tt = fff * peek(razon, eti + n, 0);
 			poke(inc, tt / sr, ix);
 			pesa = pow(max(0.0001, tt / fff), -0.3) * clamp(2 - tt / 5000, 0, 1);
+			tmul = tmk;
+			if (tsel > 0.5 && tsel < 1.5) {
+				tmul = tmk * max(0, 1 + tamt * 1.15 * cos(twopi * (orbf + n * 0.125)));
+			} else if (tsel > 1.5 && tsel < 2.5) {
+				tmul = tmk * max(0, (1 + tamt * (1.3 * pow(max(0.0001, tt / fff), 0.3) - 1)) * (1 + tamt * 0.22 * sin(twopi * (fdrift * (0.6 + n * 0.17)))));
+			} else if (tsel > 2.5) {
+				tmul = tmk * exp(0 - edS * tamt * (0.4 + n * 0.9));
+			}
+			pesa = pesa * tmul;
 			poke(gsi, clamp((sr * 0.4 / tt - 6) * 0.5, 0, 7), ix);
 			poke(lib1, clamp((sr * 0.45 / tt - 5) / 7, 0, 1), ix);
 			poke(lib2, clamp((sr * 0.45 / tt - 4) / 5, 0, 1), ix);
-			poke(dr, (peek(ar, ix) * 0.6 + peek(qr, ix) * nrm * pesa * 0.4 - peek(ar, ix)) / 64, ix);
-			poke(di, (peek(ai, ix) * 0.6 + peek(qi, ix) * nrm * pesa * 0.4 - peek(ai, ix)) / 64, ix);
+			poke(dr, (peek(ar, ix) * 0.6 + peek(qr, ix) * nrm * pesa * 0.4 - peek(ar, ix)) / suav, ix);
+			poke(di, (peek(ai, ix) * 0.6 + peek(qi, ix) * nrm * pesa * 0.4 - peek(ai, ix)) / suav, ix);
 		}
 	}
 }
@@ -717,8 +879,12 @@ return {P: __P, tick, D:{qr,qi,vest,vnot,vgan,cel,sel,vmoo,vdes,vsoc,vtw,vedad}}
 };
 const RAZON=[1,3/2,2,12/5,3,18/5,4,9/2, 1,3/2,2,5/2,3,15/4,4,9/2, 1,3/2,2,9/4,3,4,9/2,6,
 1,3/2,2,3,4,3/2,6,3, 1,2,1.003,4,2.004,8,4.006,2, 1,2,1.003,2.004,4,1.002,4.006,2.003,
-// filas para quedarse en la escala: menor sin novena, mayor con septima menor, disminuida
-1,3/2,2,12/5,3,18/5,4,6, 1,3/2,2,5/2,3,32/9,4,9/2, 1,2,12/5,32/9,4,24/5,2,64/9];
+1,3/2,2,12/5,3,18/5,4,6, 1,3/2,2,5/2,3,32/9,4,9/2, 1,2,12/5,32/9,4,24/5,2,64/9,
+1,9/8,5/4,3/2,5/3,2,9/4,5/2,
+1,4/3,16/9,2,8/3,32/9,4,16/3,
+1,1.122462,1.259921,1.414214,1.587401,1.781797,2,2.244924,
+1,1.059463,1.122462,1.189207,1.259921,1.334840,1.414214,1.498307,
+1,5/4,3/2,15/8,2,5/2,3,4];
 
 // que parientes le tocan a cada nota para no salirse de la escala (grados de 0 a 11 desde la raiz)
 function filaEn(nota, raiz, escala) {
@@ -735,12 +901,13 @@ class Nucleo {
 
   constructor(sr) {
     this.sr = sr; this.cola = new Float64Array(128);
-    this.m = crearMotor(sr, { uq_ev: this.cola, uq_ratio: Float64Array.from(RAZON) });
+    this.m = crearMotor(sr, { uq_ev: this.cola, uq_ratio: this.rz = Float64Array.from(RAZON) });
     this.h = -1; this.m.P.head = -1; this.m.tick(0); this.pend = []; this.pos = 0; this.barra = 0; this.bpm = 118;
     this.beat = false; this.frase = null; this.i = 0; this.paso = -1; this.ta = 0; this.kick = 1e9; this.hat = 1e9; this.clap = 1e9; this.log = 1e9; this.lf = 55; this.hz = 0; this.duck = 0; this.sonando = [];
   }
   msg(d) {
     if (d.p) for (const k in d.p) { this.m.P[k] = d.p[k]; if (k === 'bpm') this.bpm = d.p[k]; }
+    if (d.acorde) for (let i = 0; i < 8; i++) this.rz[104 + i] = d.acorde[i];
     if (d.on) this.mete(d.on[0], d.on[1]);
     if (d.off != null) this.pend.push(d.off * 256);
     if ('beat' in d || 'frase' in d) {
@@ -795,3 +962,4 @@ if (typeof registerProcessor === 'function') registerProcessor('uq', class exten
 });
 
 })(globalThis);
+

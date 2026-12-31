@@ -608,7 +608,13 @@ const WEBSITES=[
    descEn:"Site for a barbershop: services, style and direct contact. Gains a professional image and a channel for clients to book."},
   {name:"Con un Propósito", url:"https://conunproposito.com", tag:"Marca", tagEn:"Brand",
    desc:"Sitio de presentación de la marca: cuenta su historia y propósito, y convierte visitantes en seguidores.",
-   descEn:"Brand presentation site: tells its story and purpose, turning visitors into followers."}
+   descEn:"Brand presentation site: tells its story and purpose, turning visitors into followers."},
+  {name:"Sabrositas De Mi Tierra", url:"https://sabrositas-de-mi-tierra.pages.dev", tag:"Comida", tagEn:"Food",
+   desc:"Empanadas y arepas en el norte de Bogotá, para pedir o reservar.",
+   descEn:"Empanadas and arepas in northern Bogotá, to order or book."},
+  {name:"Julitas Farm", url:"https://julitas-farm.pages.dev", tag:"Granja", tagEn:"Farm",
+   desc:"Granja avícola en Fusagasugá. Apartas tu lote antes de que se acabe.",
+   descEn:"Poultry farm in Fusagasugá. Reserve your batch before it runs out."}
 ];
 function estacionBand(){
   let bars="";
